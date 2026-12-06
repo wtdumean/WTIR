@@ -37,6 +37,22 @@ input,textarea,select{font:inherit;color:inherit}
 .i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 [hidden]{display:none!important}
 
+/* Полосы прокрутки */
+.app-scroll{scrollbar-width:thin;scrollbar-color:transparent transparent}
+.app-scroll:where(.scroll-active){scrollbar-color:var(--dim) transparent}
+@supports selector(::-webkit-scrollbar){
+  .app-scroll{scrollbar-width:auto;scrollbar-color:auto}
+  .app-scroll::-webkit-scrollbar{width:10px;height:10px}
+  .app-scroll::-webkit-scrollbar-track,.app-scroll::-webkit-scrollbar-corner{background:transparent}
+  .app-scroll::-webkit-scrollbar-thumb{background-color:transparent;background-clip:padding-box;border:3px solid transparent;border-radius:999px}
+  .app-scroll.scroll-active::-webkit-scrollbar-thumb{background-color:var(--dim)}
+  .app-scroll::-webkit-scrollbar-thumb:hover,.app-scroll::-webkit-scrollbar-thumb:active{background-color:var(--text)}
+}
+@media(forced-colors:active){
+  .app-scroll{scrollbar-color:auto;scrollbar-width:auto}
+  .app-scroll::-webkit-scrollbar-thumb{background-color:ButtonText !important}
+}
+
 /* grain */
 body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
@@ -434,6 +450,23 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
 const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+
+function setupScrollbars() {
+  for (const area of $$('#lib, #vp, .ph-body, .tabs, #dnQuote, #dnText, #fnText')) {
+    let hideTimer;
+    const reveal = () => {
+      area.classList.add('scroll-active');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => area.classList.remove('scroll-active'), 1100);
+    };
+    area.classList.add('app-scroll');
+    area.addEventListener('scroll', reveal, { passive: true });
+    area.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') reveal();
+    }, { passive: true });
+    area.addEventListener('focusin', reveal);
+  }
+}
 
 let toastT;
 function toast(msg, ms = 2200) {
@@ -2720,7 +2753,7 @@ function startIntro() {
   document.body.classList.add('go');
 }
 async function init() {
-  applyLook(); syncSettingsUi();
+  applyLook(); syncSettingsUi(); setupScrollbars();
   try { const s = localStorage.getItem('wtir.sort'); if (s) $('libSort').value = s; } catch (e) {}
   const skip = !SET.intro || reduced.matches;
   if (skip) document.body.classList.add('nointro');

@@ -1,5 +1,5 @@
 /* WTIR service worker: офлайн-кэш оболочки + шрифтов */
-const VER = 'wtir-v4';
+const VER = 'wtir-v5';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/maskable-512.png'];
 const SHELL_PATHS = new Set(SHELL.map(path => new URL(path, self.registration.scope).pathname));
 
