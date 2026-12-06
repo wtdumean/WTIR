@@ -1,12 +1,13 @@
 /* WTIR service worker: офлайн-кэш оболочки + шрифтов */
-const VER = 'wtir-v2';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+const VER = 'wtir-v4';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/maskable-512.png'];
+const SHELL_PATHS = new Set(SHELL.map(path => new URL(path, self.registration.scope).pathname));
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VER).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('wtir-') && k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const req = e.request;
@@ -22,7 +23,21 @@ self.addEventListener('fetch', e => {
     }));
     return;
   }
-  // своя оболочка: сначала сеть (чтобы обновления приходили), при отсутствии сети — кэш
-  e.respondWith(fetch(req).then(r => { const cp = r.clone(); if (r.ok) caches.open(VER).then(c => c.put(req, cp)); return r; })
-    .catch(() => caches.match(req).then(h => h || caches.match('./index.html'))));
+  if (!SHELL_PATHS.has(url.pathname)) return;
+  // Кэшируем оболочку один раз для каждого пути, включая запуск с параметрами.
+  e.respondWith(caches.open(VER).then(async cache => {
+    try {
+      const response = await fetch(req);
+      if (response.ok) await cache.put(url.pathname, response.clone()).catch(() => {});
+      return response;
+    } catch (error) {
+      const hit = await cache.match(url.pathname);
+      if (hit) return hit;
+      if (req.mode === 'navigate') {
+        const page = await cache.match('./index.html');
+        if (page) return page;
+      }
+      throw error;
+    }
+  }));
 });

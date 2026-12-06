@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>WTIR</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WTIR?</title>
 <meta name="description" content="Автономная читалка fb2 / epub / mobi">
 <meta name="theme-color" content="#000000" id="themeColor">
 <meta name="mobile-web-app-capable" content="yes">
@@ -45,9 +45,10 @@ body[data-theme=sepia]::after,body[data-theme=paper]::after{filter:invert(1);opa
 @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(-1%,-1%)}100%{transform:translate(0,0)}}
 
 /* intro (как в wtid) */
-#intro{position:fixed;inset:0;display:grid;place-items:center;z-index:60;pointer-events:none}
+#intro{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:60;pointer-events:none;
+  padding:var(--sat) calc(var(--sar) + 16px) var(--sab) calc(var(--sal) + 16px)}
 body.nointro #intro{display:none}
-h1.logo{font-family:var(--disp);font-weight:800;font-size:clamp(2.8rem,12vw,10.5rem);letter-spacing:-.04em;line-height:1;white-space:nowrap;
+h1.logo{flex:none;display:flex;font-family:var(--disp);font-weight:800;font-size:clamp(2.8rem,12vw,10.5rem);letter-spacing:-.04em;line-height:1;white-space:nowrap;
   animation:leave .65s cubic-bezier(.7,0,.84,0) 2.8s forwards;animation-play-state:paused}
 h1.logo>span{display:inline-block;vertical-align:top}
 .keep{opacity:0;animation:cut 0s linear .55s forwards;animation-play-state:paused}
@@ -84,6 +85,8 @@ body.nointro .lib-inner{animation-delay:0s}
 .search:focus-within{border-color:var(--fg)}
 select.sel{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-size:.72rem;letter-spacing:.06em;outline:0;color:var(--fg)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:26px 16px;padding-top:.6rem}
+.lib-pages{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px;color:var(--dim);font-size:.75rem}
+.lib-pages button:disabled{opacity:.4;cursor:default}
 .card{position:relative;text-align:left;display:block}
 .cover{display:block;width:100%;position:relative;aspect-ratio:2/3;border-radius:8px;overflow:hidden;background:var(--soft) center/cover no-repeat;filter:grayscale(1) contrast(1.1);transition:filter .35s,transform .35s var(--ease);border:1px solid var(--line)}
 .card:hover .cover{filter:none;transform:translateY(-3px)}
@@ -105,13 +108,14 @@ select.sel{background:var(--bg);border:1px solid var(--line);border-radius:999px
 
 /* reader */
 #reader{background:var(--bg)}
-#stage{position:absolute;inset:0}
+#stage{position:absolute;inset:0;overflow:hidden}
 .run{position:absolute;left:calc(var(--sal) + 20px);right:calc(var(--sar) + 20px);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;justify-content:space-between;gap:16px;pointer-events:none}
 .run span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #runhead{top:calc(var(--sat) + 12px)}
 #runfoot{bottom:calc(var(--sab) + 12px)}
-#vp{position:absolute;top:calc(var(--sat) + 40px);bottom:calc(var(--sab) + 40px);overflow:hidden;touch-action:pan-y}
-#vp.scroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#vp{position:absolute;top:calc(var(--sat) + 40px);bottom:calc(var(--sab) + 40px);overflow:hidden;touch-action:pan-y pinch-zoom}
+#vp.scroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#vp.zoomed{touch-action:manipulation}
 #flow{font-family:var(--rf);font-size:var(--rs);line-height:var(--rl);color:var(--text);height:100%;overflow-wrap:break-word;-webkit-user-select:text;user-select:text;text-align:left;font-kerning:normal}
 #vp.scroll #flow{height:auto;padding-bottom:12vh}
 #endcap{display:flex;margin:0 auto 30vh}#endcap[hidden]{display:none}
@@ -168,6 +172,11 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   left:0;right:0;bottom:0;max-height:84vh;height:84vh;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%);padding-bottom:var(--sab)}
 .panel.on{transform:none}
 @media(min-width:800px){.panel{left:auto;top:0;bottom:0;right:0;width:430px;max-height:none;height:auto;border-radius:0;border-top:0;border-left:1px solid var(--line);transform:translateX(105%);padding-top:var(--sat)}}
+@media(max-width:799px){
+  .panel.on .ph-head{position:relative;touch-action:pan-x pinch-zoom}
+  .panel.on .ph-head::before{content:"";position:absolute;top:6px;left:50%;width:30px;height:3px;transform:translateX(-50%);border-radius:999px;background:var(--dim);pointer-events:none}
+  .panel.on.dragging{transform:translateY(var(--panel-drag));transition:none}
+}
 .ph-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px 22px;border-bottom:1px solid var(--line)}
 .ph-head h3{font-family:var(--disp);font-weight:800;font-size:1.35rem;letter-spacing:-.03em}
 .ph-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 22px 28px}
@@ -235,7 +244,11 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 #loading b{font-family:var(--disp);font-weight:800;font-size:2rem;letter-spacing:-.04em;display:block;animation:blink 1.1s infinite alternate}
 #loading span{font-size:.7rem;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:8px;display:block}
 @keyframes blink{from{opacity:.25}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+@media(prefers-reduced-motion:reduce){
+  body::after{animation:none}
+  body.go .lib-inner{animation:none;opacity:1;transform:none}
+  .bar,.panel{transition:none}
+}
 </style>
 </head>
 <body data-theme="dark">
@@ -282,6 +295,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
       </select>
     </div>
     <div class="grid" id="grid"></div>
+    <p class="hint" id="libNoResults" hidden>По этому запросу книг нет.</p>
+    <nav class="lib-pages" id="libPages" aria-label="Страницы библиотеки" hidden>
+      <button class="btn" id="libPrev">Назад</button><span id="libRange" role="status"></span><button class="btn" id="libNext">Вперёд</button>
+    </nav>
     <div class="empty" id="empty" hidden>
       <div class="label">пока пусто</div>
       <h3>Добавь первую книгу</h3>
@@ -330,6 +347,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 
 <aside class="panel" id="pNotes"><div class="ph-head"><h3>Заметки</h3><button class="ib" data-close><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="ph-body"><div class="tabs" id="nTabs"><button data-f="all" class="on">Все</button><button data-f="note">Заметки</button><button data-f="hl">Выделения</button><button data-f="bm">Закладки</button></div><div id="nList"></div>
+  <nav class="lib-pages" id="notePages" aria-label="Страницы заметок" hidden>
+    <button class="btn" id="notePrev">Назад</button><span id="noteRange" role="status"></span><button class="btn" id="noteNext">Вперёд</button>
+  </nav>
   <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:18px"><button class="btn" id="nExpMd"><svg class="i"><use href="#i-down"/></svg>Markdown</button><button class="btn" id="nCopy"><svg class="i"><use href="#i-copy"/></svg>Копировать</button></div></div></aside>
 
 <aside class="panel" id="pSet"><div class="ph-head"><h3>Вид</h3><button class="ib" data-close><svg class="i"><use href="#i-x"/></svg></button></div>
@@ -350,7 +370,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <button class="tg" id="sWake"><span>Не гасить экран</span><i class="sl"></i></button>
     <div class="row"><span class="label">яркость <b class="val" id="vBr"></b></span><input type="range" id="sBr" min="0" max="70" step="1"></div>
     <div class="row"><span class="label">скорость озвучки <b class="val" id="vRate"></b></span><input type="range" id="sRate" min=".6" max="2" step=".1"></div>
-    <div class="hint">Жесты: свайп влево/вправо — страница, тап по центру — меню, долгий тап по слову — выделение. Клавиши: ← → пробел, +/− размер, F — меню, T — тема.</div>
+    <div class="hint">Свайп влево или вправо листает страницы, а в режиме прокрутки переключает главы. Тап по центру открывает меню, долгий тап по слову выделяет текст. Клавиши: ← → пробел, +/− размер, F — меню, T — тема.</div>
   </div></aside>
 
 <aside class="panel" id="pMenu"><div class="ph-head"><h3>Меню</h3><button class="ib" data-close><svg class="i"><use href="#i-x"/></svg></button></div>
@@ -360,12 +380,12 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <button class="li" id="mInstall" hidden>Установить как приложение</button>
     <button class="li" id="mHow">Как установить на телефон</button>
     <button class="li" id="mBackup">Резервная копия: заметки и прогресс (.json)</button>
-    <button class="li" id="mBackupFull">Полная копия вместе с книгами (.json)</button>
+    <button class="li" id="mBackupFull">Полная копия вместе с книгами (.wtir)</button>
     <button class="li" id="mRestore">Восстановить из копии</button>
     <button class="li" id="mTheme">Тема: <span id="mThemeName"></span></button>
     <button class="li" id="mWipe" style="color:var(--dnd)">Удалить все данные</button>
     <div class="hint" id="mHint"></div>
-    <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+    <input type="file" id="restoreFile" accept=".wtir,.json,application/json" hidden>
   </div></aside>
 
 <aside class="panel" id="pCard"><div class="ph-head"><h3 id="cardT">Книга</h3><button class="ib" data-close><svg class="i"><use href="#i-x"/></svg></button></div>
@@ -444,9 +464,11 @@ function fnv(bytes) {
   for (let i = 0; i < bytes.length; i++) { h ^= bytes[i]; h = Math.imul(h, 16777619) >>> 0; }
   return h.toString(36);
 }
-function bookId(buf, name) {
-  const u = new Uint8Array(buf), n = u.length;
-  return fnv(u.subarray(0, 65536)) + fnv(u.subarray(Math.max(0, n - 65536))) + n.toString(36);
+async function bookId(file) {
+  const first = file.slice(0, 65536).arrayBuffer();
+  const last = file.size > 65536 ? file.slice(file.size - 65536).arrayBuffer() : first;
+  const [a, b] = await Promise.all([first, last]);
+  return fnv(new Uint8Array(a)) + fnv(new Uint8Array(b)) + file.size.toString(36);
 }
 
 /* ============ IndexedDB ============ */
@@ -454,15 +476,34 @@ const DB = {
   db: null,
   open() {
     return new Promise((res, rej) => {
-      const r = indexedDB.open('wtir', 1);
-      r.onupgradeneeded = () => {
+      const r = indexedDB.open('wtir', 2);
+      r.onupgradeneeded = event => {
         const d = r.result;
-        d.createObjectStore('books', { keyPath: 'id' });
-        d.createObjectStore('files', { keyPath: 'id' });
-        const n = d.createObjectStore('notes', { keyPath: 'id' });
-        n.createIndex('book', 'book');
+        if (event.oldVersion === 0) {
+          d.createObjectStore('books', { keyPath: 'id' });
+          d.createObjectStore('files', { keyPath: 'id' });
+          d.createObjectStore('notes', { keyPath: 'id' }).createIndex('book', 'book');
+        }
+        r.transaction.objectStore('notes').createIndex('type', 'type');
+        const covers = d.createObjectStore('covers');
+        if (event.oldVersion === 1) {
+          const request = r.transaction.objectStore('books').openCursor();
+          request.onsuccess = () => {
+            const cursor = request.result;
+            if (!cursor) return;
+            const { cover, ...book } = cursor.value;
+            if (cover instanceof Blob) covers.put(cover, cursor.primaryKey);
+            if ('cover' in cursor.value) cursor.update(book);
+            cursor.continue();
+          };
+        }
       };
-      r.onsuccess = () => { this.db = r.result; res(); };
+      r.onsuccess = () => {
+        this.db = r.result;
+        this.db.onversionchange = () => this.db.close();
+        res();
+      };
+      r.onblocked = () => toast('Закрой другие вкладки WTIR для обновления библиотеки', 6000);
       r.onerror = () => rej(r.error);
     });
   },
@@ -471,26 +512,54 @@ const DB = {
       const t = this.db.transaction(stores, mode);
       const s = t.objectStore(store);
       let out;
-      const r = fn(s, t);
-      if (r && 'onsuccess' in r) r.onsuccess = () => { out = r.result; };
       t.oncomplete = () => res(out);
-      t.onerror = t.onabort = () => rej(t.error);
+      t.onabort = () => rej(t.error || new Error('Операция с библиотекой прервана'));
+      try {
+        const r = fn(s, t);
+        if (r && 'onsuccess' in r) r.onsuccess = () => { out = r.result; };
+      } catch (e) { t.abort(); rej(e); }
     });
   },
   get: (s, k) => DB.tx(s, 'readonly', o => o.get(k)),
   all: s => DB.tx(s, 'readonly', o => o.getAll()),
   put: (s, v) => DB.tx(s, 'readwrite', o => o.put(v)),
-  saveBook: (book, blob) => DB.tx('books', 'readwrite', (books, tx) => {
-    books.put(book);
+  saveBook: (book, blob, cover) => DB.tx('books', 'readwrite', (books, tx) => {
+    books.add(book);
     tx.objectStore('files').put({ id: book.id, blob });
-  }, ['books', 'files']),
+    if (cover) tx.objectStore('covers').put(cover, book.id);
+  }, ['books', 'files', 'covers']),
+  async saveProgress(id, progress) {
+    let updated;
+    await this.tx('books', 'readwrite', books => {
+      const request = books.get(id);
+      request.onsuccess = () => {
+        const current = request.result;
+        if (!current || (current.lastRead || 0) > progress.lastRead) return;
+        updated = { ...current, ...progress, readSec: Math.max(current.readSec || 0, progress.readSec || 0) };
+        books.put(updated);
+      };
+    });
+    return updated;
+  },
   del: (s, k) => DB.tx(s, 'readwrite', o => o.delete(k)),
-  clear: s => DB.tx(s, 'readwrite', o => o.clear()),
   byBook: k => DB.tx('notes', 'readonly', o => o.index('book').getAll(k)),
-  async delNotesOf(k) {
-    const list = await this.byBook(k);
-    return this.tx('notes', 'readwrite', o => { list.forEach(n => o.delete(n.id)); });
-  }
+  noteCount: type => DB.tx('notes', 'readonly', o => o.index('type').count(type)),
+  deleteBook: id => DB.tx('books', 'readwrite', (books, tx) => {
+    books.delete(id);
+    tx.objectStore('files').delete(id);
+    tx.objectStore('covers').delete(id);
+    const notes = tx.objectStore('notes');
+    const request = notes.index('book').openKeyCursor(id);
+    request.onsuccess = () => {
+      const cursor = request.result;
+      if (!cursor) return;
+      notes.delete(cursor.primaryKey);
+      cursor.continue();
+    };
+  }, ['books', 'files', 'covers', 'notes']),
+  clearAll: () => DB.tx('books', 'readwrite', (_, tx) => {
+    for (const store of tx.objectStoreNames) tx.objectStore(store).clear();
+  }, ['books', 'files', 'covers', 'notes'])
 };
 
 /* ============ настройки ============ */
@@ -781,12 +850,13 @@ function makeBook(meta) {
   const b = {
     meta, chapters: [], toc: [], idMap: Object.create(null), pathMap: Object.create(null),
     imgCache: new Map(), loadImg: async () => null,
-    async getImage(key) {
-      if (this.imgCache.has(key)) return this.imgCache.get(key);
-      let url = null;
-      try { url = await this.loadImg(key); } catch (e) {}
-      this.imgCache.set(key, url);
-      return url;
+    getImage(key) {
+      if (!this.imgCache.has(key)) this.imgCache.set(key, this.loadImg(key).catch(() => null));
+      return this.imgCache.get(key);
+    },
+    releaseImages() {
+      for (const pending of this.imgCache.values()) pending.then(url => { if (url) URL.revokeObjectURL(url); });
+      this.imgCache.clear();
     },
     addChapter(title, html, path) {
       const text = plainOf(html);
@@ -833,9 +903,12 @@ const txt = e => (e ? e.textContent.replace(/\s+/g, ' ').trim() : '');
 async function makeThumb(blob, w = 260) {
   try {
     const bmp = await createImageBitmap(blob);
-    const k = Math.min(1, w / bmp.width), cw = Math.round(bmp.width * k), chh = Math.round(bmp.height * k);
-    const c = document.createElement('canvas'); c.width = cw; c.height = chh;
-    c.getContext('2d').drawImage(bmp, 0, 0, cw, chh);
+    const k = Math.min(1, w / bmp.width);
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(bmp.width * k));
+    c.height = Math.max(1, Math.round(bmp.height * k));
+    try { c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height); }
+    finally { bmp.close(); }
     return await new Promise(r => c.toBlob(r, 'image/jpeg', 0.82));
   } catch (e) { return null; }
 }
@@ -1312,7 +1385,7 @@ const R = {
   book: null, id: null, rec: null, ch: 0, page: 0, pages: 1, stride: 0, cols: 1, gap: 40,
   notes: [], idx: null, off: 0, sel: null, lastAct: Date.now(), turnT: 0, turnOff: 0, busy: false, uiT: 0
 };
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const paged = () => SET.mode === 'paged';
 
 function applyLook() {
@@ -1412,9 +1485,18 @@ function goOffset(off) {
 }
 
 /* --- страницы --- */
+let turnAnimation;
 function slide(dir) {
-  if (!dir || !SET.anim || reduced) return;
-  vp.animate([{ transform: `translateX(${dir * 36}px)`, opacity: .15 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.16,1,.3,1)' });
+  if (!dir) return;
+  animateTurn(dir * 36, 280);
+}
+function animateTurn(from, duration) {
+  turnAnimation?.cancel();
+  if (!from || !SET.anim || reduced.matches) return;
+  turnAnimation = vp.animate(
+    [{ transform: `translateX(${from}px)` }, { transform: 'none' }],
+    { duration, easing: 'cubic-bezier(.16,1,.3,1)' }
+  );
 }
 function setPage(p, dir = 0) {
   p = clamp(p, 0, R.pages - 1);
@@ -1426,7 +1508,7 @@ function afterMove() {
   R.off = curOffset();
   updateInfo(); scheduleSave(); hideSelTool();
 }
-function next(userTap = true) {
+function next() {
   R.lastAct = Date.now();
   if (paged()) {
     if (R.page < R.pages - 1) { trackSpeed(R.page + 1); setPage(R.page + 1, +1); }
@@ -1473,6 +1555,7 @@ async function showChapter(ch, where = {}, dir = 0) {
   R.ch = ch; R.idx = null; R.sel = null;
   const c = book.chapters[ch];
   flow.innerHTML = c.html;
+  book.releaseImages();
   flow.lang = book.meta.lang || '';
   vp.scrollLeft = 0; vp.scrollTop = 0; R.page = 0;
   applyMarks();
@@ -1493,10 +1576,10 @@ async function showChapter(ch, where = {}, dir = 0) {
   updateBm();
 }
 function hydrateImages() {
-  const ch = R.ch, book = R.book;
+  const book = R.book;
   flow.querySelectorAll('img[data-p]').forEach(img => {
     book.getImage(img.dataset.p).then(url => {
-      if (R.ch !== ch) return;
+      if (R.book !== book || !flow.contains(img)) return;
       if (!url) { img.remove(); relayoutSoon(); return; }
       img.onload = relayoutSoon; img.onerror = () => { img.remove(); relayoutSoon(); };
       img.src = url;
@@ -1544,7 +1627,11 @@ async function saveNow() {
   R.rec.pos = { ch: R.ch, off: R.off };
   R.rec.pct = progress();
   R.rec.lastRead = Date.now();
-  try { await DB.put('books', R.rec); } catch (e) { console.warn(e); }
+  const { id, pos, pct, lastRead, readSec } = R.rec;
+  try {
+    const updated = await DB.saveProgress(id, { pos, pct, lastRead, readSec });
+    if (updated) LIB.set(id, updated);
+  } catch (e) { console.warn(e); }
 }
 /* ============ выделения, заметки, закладки ============ */
 const COLORS = ['#facc15', '#4ade80', '#60a5fa', '#f472b6'];
@@ -1773,6 +1860,37 @@ function openPanel(id) {
 }
 $('backdrop').onclick = () => { const cb = backdropCb; if (cb) cb(); else closePanels(); };
 $$('[data-close]').forEach(b => b.onclick = closePanels);
+const bottomPanels = matchMedia('(max-width: 799px)');
+$$('.panel .ph-head').forEach(header => {
+  const panel = header.closest('.panel');
+  let drag = null;
+  const reset = () => {
+    drag = null;
+    panel.classList.remove('dragging');
+    panel.style.removeProperty('--panel-drag');
+  };
+  header.addEventListener('pointerdown', e => {
+    if (!e.isPrimary) { reset(); return; }
+    if (!bottomPanels.matches || e.pointerType === 'mouse' || e.button !== 0 || e.target.closest('button')) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  }, { passive: true });
+  header.addEventListener('pointermove', e => {
+    if (drag?.id !== e.pointerId || reduced.matches) return;
+    const dy = e.clientY - drag.y;
+    if (dy < 10 || dy <= Math.abs(e.clientX - drag.x)) return;
+    panel.style.setProperty('--panel-drag', dy + 'px');
+    panel.classList.add('dragging');
+  }, { passive: true });
+  header.addEventListener('pointerup', e => {
+    if (drag?.id !== e.pointerId) return;
+    const dy = e.clientY - drag.y;
+    if (dy >= 56 && dy > Math.abs(e.clientX - drag.x) * 1.2) closePanels();
+    reset();
+  }, { passive: true });
+  for (const event of ['pointercancel', 'lostpointercapture']) {
+    header.addEventListener(event, e => { if (drag?.id === e.pointerId) reset(); }, { passive: true });
+  }
+});
 
 /* --- оглавление --- */
 function renderToc() {
@@ -1791,20 +1909,25 @@ $('bToc').onclick = () => { openPanel('pToc'); const c = $('tocList').querySelec
 let searchTok = 0;
 async function doSearch(q) {
   const out = $('sRes'); q = q.trim();
+  const tok = ++searchTok, book = R.book;
+  if (!book) return;
   if (q.length < 2) { out.innerHTML = '<div class="hint">Введи хотя бы 2 символа. Поиск идёт по всей книге и не зависит от регистра.</div>'; return; }
-  const tok = ++searchTok; const ql = q.toLowerCase(); const hits = [];
+  const ql = q.toLowerCase(), hits = [];
+  let deadline = performance.now() + 12;
   out.innerHTML = '<div class="hint">Ищу…</div>';
-  for (let i = 0; i < R.book.chapters.length && hits.length < 200; i++) {
-    const c = R.book.chapters[i];
-    if (!c.text) c.text = plainOf(c.html);
-    const tl = c.text.toLowerCase();
+  for (let i = 0; i < book.chapters.length && hits.length < 200; i++) {
+    const text = plainOf(book.chapters[i].html), tl = text.toLowerCase();
     let p = 0;
     while ((p = tl.indexOf(ql, p)) >= 0 && hits.length < 200) {
-      const a = Math.max(0, p - 42), b = Math.min(c.text.length, p + q.length + 70);
-      hits.push({ ch: i, s: p, e: p + q.length, pre: c.text.slice(a, p), mid: c.text.slice(p, p + q.length), post: c.text.slice(p + q.length, b) });
+      const a = Math.max(0, p - 42), b = Math.min(text.length, p + q.length + 70);
+      hits.push({ ch: i, s: p, e: p + q.length, pre: text.slice(a, p), mid: text.slice(p, p + q.length), post: text.slice(p + q.length, b) });
       p += q.length;
     }
-    if (i % 12 === 0) { await sleep(0); if (tok !== searchTok) return; }
+    if (performance.now() >= deadline) {
+      await sleep(0);
+      if (tok !== searchTok || R.book !== book) return;
+      deadline = performance.now() + 12;
+    }
   }
   if (tok !== searchTok) return;
   if (!hits.length) { out.innerHTML = '<div class="hint">Ничего не найдено</div>'; return; }
@@ -1816,19 +1939,29 @@ async function doSearch(q) {
     R.idx = null; buildIdx(); wrapRange(h.s, h.e, 'q', 'q');
   });
 }
-$('sq').addEventListener('input', debounce(e => doSearch(e.target.value), 250));
+const runSearch = debounce(() => doSearch($('sq').value), 250);
+$('sq').addEventListener('input', () => { searchTok++; runSearch(); });
 $('sq').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 $('bSearch').onclick = () => { openPanel('pSearch'); setTimeout(() => $('sq').focus(), 400); };
 
 /* --- заметки --- */
-let nFilter = 'all';
+let nFilter = 'all', notePage = 0;
+const NOTE_PAGE_SIZE = 100;
 function renderNotes() {
   if (!R.book) return;
   const list = R.notes.filter(n => nFilter === 'all' || (nFilter === 'bm' && n.type === 'bm') || (nFilter === 'note' && n.type === 'hl' && n.note) || (nFilter === 'hl' && n.type === 'hl'))
     .sort((a, b) => a.ch - b.ch || a.s - b.s);
+  const last = Math.max(0, Math.ceil(list.length / NOTE_PAGE_SIZE) - 1);
+  notePage = clamp(notePage, 0, last);
+  const start = notePage * NOTE_PAGE_SIZE;
+  const page = list.slice(start, start + NOTE_PAGE_SIZE);
+  $('notePages').hidden = !last;
+  $('notePrev').disabled = notePage === 0;
+  $('noteNext').disabled = notePage === last;
+  $('noteRange').textContent = `${start + 1}–${start + page.length} из ${list.length}`;
   const el = $('nList');
   if (!list.length) { el.innerHTML = '<div class="hint">Пока пусто.<br>Выдели текст — появится панель: цвет, заметка, копирование, озвучка. Закладка — значок флажка сверху.</div>'; }
-  else el.innerHTML = list.map(n => `<div class="nt" data-id="${n.id}">
+  else el.innerHTML = page.map(n => `<div class="nt" data-id="${esc(n.id)}">
     <blockquote style="--cc:${n.type === 'bm' ? 'var(--fg)' : COLORS[n.color]}">${n.type === 'bm' ? '⚑ ' : ''}${esc(n.text)}</blockquote>
     ${n.note ? `<div class="nn">${esc(n.note)}</div>` : ''}
     <div class="mt"><span>гл. ${n.ch + 1} · ${fmtDate(n.ts)}</span><div>
@@ -1844,7 +1977,14 @@ function renderNotes() {
   });
   $$('#nTabs button').forEach(b => b.classList.toggle('on', b.dataset.f === nFilter));
 }
-$$('#nTabs button').forEach(b => b.onclick = () => { nFilter = b.dataset.f; renderNotes(); });
+function changeNotePage(page) {
+  notePage = page;
+  renderNotes();
+  $('nList').closest('.ph-body').scrollTop = 0;
+}
+$('notePrev').onclick = () => changeNotePage(notePage - 1);
+$('noteNext').onclick = () => changeNotePage(notePage + 1);
+$$('#nTabs button').forEach(b => b.onclick = () => { nFilter = b.dataset.f; changeNotePage(0); });
 $('bNotes').onclick = () => { renderNotes(); openPanel('pNotes'); };
 function notesMarkdown(book, meta, notes) {
   let md = `# ${meta.title}\n${meta.author ? '*' + meta.author + '*\n' : ''}\n`;
@@ -1931,49 +2071,102 @@ function tapZone(x) {
   if (!paged() || !SET.tap) { toggleUi(); return; }
   if (rel < 0.28) prev(); else if (rel > 0.72) next(); else toggleUi();
 }
-let T = null, lastTouchEnd = 0;
-vp.addEventListener('touchstart', e => {
-  R.lastAct = Date.now();
-  if (e.touches.length !== 1) { T = null; return; }
-  const t = e.touches[0], s = getSelection();
-  T = { x: t.clientX, y: t.clientY, t0: Date.now(), dx: 0, dy: 0, m: null, sel: !!(s && !s.isCollapsed), tg: e.target };
-}, { passive: true });
-vp.addEventListener('touchmove', e => {
-  if (!T) return;
-  const s = getSelection(); if (s && !s.isCollapsed) { T.sel = true; vp.style.transform = ''; T.m = 'x'; return; }
-  const t = e.touches[0]; T.dx = t.clientX - T.x; T.dy = t.clientY - T.y;
-  if (!T.m) { if (Math.abs(T.dx) > 10 && Math.abs(T.dx) > Math.abs(T.dy) * 1.2) T.m = 'h'; else if (Math.abs(T.dy) > 10) T.m = 'v'; }
-  if (T.m === 'h' && paged() && !T.sel && SET.anim && !reduced) vp.style.transform = `translateX(${T.dx * 0.55}px)`;
-}, { passive: true });
-vp.addEventListener('touchend', e => {
-  lastTouchEnd = Date.now();
-  if (!T) return;
-  const t = T; T = null; const dt = Date.now() - t.t0;
-  if (t.sel) { vp.style.transform = ''; return; }
-  if (t.m === 'h' && paged()) {
-    const commit = Math.abs(t.dx) > 55 || (Math.abs(t.dx) > 24 && Math.abs(t.dx) / dt > 0.45);
-    vp.style.transform = '';
-    if (commit) { if (t.dx < 0) next(); else prev(); }
-    else if (SET.anim && !reduced && t.dx) vp.animate([{ transform: `translateX(${t.dx * .55}px)` }, { transform: 'none' }], { duration: 250, easing: 'cubic-bezier(.16,1,.3,1)' });
-    return;
+let swipe = null, suppressClickUntil = 0;
+
+function clearSwipe(suppressClick = false) {
+  swipe = null;
+  vp.style.transform = '';
+  if (suppressClick) suppressClickUntil = performance.now() + 500;
+}
+
+function canSwipe(direction) {
+  const chapter = R.ch + direction;
+  const page = R.page + direction;
+  return (paged() && page >= 0 && page < R.pages) || (chapter >= 0 && chapter < R.book.chapters.length);
+}
+
+document.addEventListener('pointerdown', e => {
+  if (swipe) clearSwipe(true);
+  if (!e.isPrimary || e.button !== 0 || !vp.contains(e.target)) return;
+  suppressClickUntil = 0;
+  if (!R.book || vp.classList.contains('zoomed') || e.pointerType === 'mouse' || e.target.closest('button')) return;
+  turnAnimation?.cancel();
+  const start = { x: e.clientX, time: e.timeStamp };
+  swipe = {
+    id: e.pointerId, start, y: e.clientY, width: vp.clientWidth,
+    axis: '', dx: 0, preview: 0, sample: start, last: start
+  };
+}, { capture: true, passive: true });
+
+function updateSwipe(e) {
+  if (swipe?.id !== e.pointerId) return null;
+  if (!R.book || getSelection()?.isCollapsed === false) {
+    clearSwipe(true);
+    return null;
   }
-  if (!t.m && dt < 380) {
-    const tg = t.tg; if (!tg || !tg.closest) return;
-    if (tg.closest('a')) return;
-    const mk = tg.closest('mark[data-id]');
-    if (mk && mk.dataset.id !== 'tts' && !mk.classList.contains('q')) { openNoteDlg(mk.dataset.id); return; }
-    tapZone(t.x);
+  const state = swipe;
+  const dx = state.dx = e.clientX - state.start.x;
+  const x = Math.abs(dx), y = Math.abs(e.clientY - state.y);
+  if (!state.axis) {
+    if (x >= 10 && x > y * 1.2) state.axis = 'x';
+    else if (y >= 10 && y >= x) state.axis = 'y';
+  }
+  if (state.last.x !== e.clientX) {
+    if (e.timeStamp - state.sample.time > 90) state.sample = state.last;
+    state.last = { x: e.clientX, time: e.timeStamp };
+  }
+  return state;
+}
+
+vp.addEventListener('pointermove', e => {
+  const state = updateSwipe(e);
+  if (state?.axis !== 'x' || !SET.anim || reduced.matches) return;
+  const resistance = canSwipe(state.dx < 0 ? 1 : -1) ? 0.65 : 0.18;
+  const limit = state.width * 0.36;
+  state.preview = clamp(state.dx * resistance, -limit, limit);
+  vp.style.transform = `translateX(${state.preview}px)`;
+}, { passive: true });
+
+vp.addEventListener('pointerup', e => {
+  const state = updateSwipe(e);
+  if (!state) return;
+  const distance = Math.abs(state.dx);
+  const duration = e.timeStamp - state.start.time;
+  clearSwipe(Boolean(state.axis) || distance >= 10 || duration >= 450);
+  if (state.axis !== 'x') return;
+
+  const direction = state.dx < 0 ? 1 : -1;
+  const speed = (state.sample.x - state.last.x) * direction / Math.max(1, state.last.time - state.sample.time);
+  const crossed = distance >= clamp(state.width * 0.15, 42, 90);
+  const flick = distance >= 24 && speed >= 0.45 && e.timeStamp - state.last.time < 75;
+  if ((!crossed && !flick) || !canSwipe(direction)) {
+    animateTurn(state.preview, 200);
+  } else if (paged()) {
+    if (direction > 0) next(); else prev();
+  } else {
+    showChapter(R.ch + direction, { page: 0 }, direction);
   }
 }, { passive: true });
-vp.addEventListener('touchcancel', () => { T = null; vp.style.transform = ''; }, { passive: true });
+
+for (const event of ['pointercancel', 'lostpointercapture']) {
+  vp.addEventListener(event, e => {
+    if (swipe?.id === e.pointerId) clearSwipe(true);
+  }, { passive: true });
+}
 vp.addEventListener('click', e => {
-  if (Date.now() - lastTouchEnd < 700) return;
+  if (e.detail && performance.now() < suppressClickUntil) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }
+}, { capture: true });
+vp.addEventListener('click', e => {
+  if (!R.book) return;
   const s = getSelection(); if (s && !s.isCollapsed) return;
   if (e.target.closest('a')) return;
   const mk = e.target.closest('mark[data-id]');
   if (mk && mk.dataset.id !== 'tts' && !mk.classList.contains('q')) { openNoteDlg(mk.dataset.id); return; }
   if (e.target.closest('#endcap')) return;
-  tapZone(e.clientX);
+  if (!vp.classList.contains('zoomed')) tapZone(e.clientX);
 });
 let wheelT = 0;
 vp.addEventListener('wheel', e => {
@@ -2021,30 +2214,48 @@ $('seek').addEventListener('change', e => {
   showChapter(ch, { off: Math.floor(frac * c.len) });
 });
 /* ============ библиотека ============ */
-let LIB = [];
+const LIB = new Map();
+const LIB_PAGE_SIZE = 60;
+const libraryCollator = new Intl.Collator('ru');
 const coverUrls = new Map();
-function coverUrl(rec) {
-  if (!rec.cover) return '';
-  if (!coverUrls.has(rec.id)) coverUrls.set(rec.id, URL.createObjectURL(rec.cover));
-  return coverUrls.get(rec.id);
+let libPage = 0, libResults = [], libRender = 0;
+async function loadLib() {
+  const books = await DB.all('books');
+  LIB.clear();
+  for (const book of books) LIB.set(book.id, book);
+  renderLib();
 }
-async function loadLib() { LIB = await DB.all('books'); renderLib(); }
 function renderLib() {
-  const q = $('libQ').value.trim().toLowerCase(), sort = $('libSort').value;
-  let list = LIB.filter(b => !q || (b.title + ' ' + b.author).toLowerCase().includes(q));
-  const cmp = {
+  const q = $('libQ').value.trim().toLowerCase(), sort = $('libSort').value || 'recent';
+  libResults = [...LIB.values()].filter(b => !q || (b.title + ' ' + b.author).toLowerCase().includes(q));
+  const compare = {
     recent: (a, b) => (b.lastRead || b.added) - (a.lastRead || a.added),
     added: (a, b) => b.added - a.added,
-    title: (a, b) => a.title.localeCompare(b.title, 'ru'),
-    author: (a, b) => (a.author || '~').localeCompare(b.author || '~', 'ru'),
+    title: (a, b) => libraryCollator.compare(a.title, b.title),
+    author: (a, b) => libraryCollator.compare(a.author || '~', b.author || '~'),
     progress: (a, b) => (b.pct || 0) - (a.pct || 0)
   }[sort];
-  list.sort(cmp);
-  $('libLabel').textContent = LIB.length ? `библиотека · ${LIB.length}` : 'библиотека';
-  $('empty').hidden = LIB.length > 0; $('fab').hidden = !LIB.length || !$('lib').classList.contains('on');
+  libResults.sort((a, b) => compare(a, b) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  renderLibPage();
+}
+function renderLibPage() {
+  const token = ++libRender, count = libResults.length;
+  const last = Math.max(0, Math.ceil(count / LIB_PAGE_SIZE) - 1);
+  libPage = clamp(libPage, 0, last);
+  const start = libPage * LIB_PAGE_SIZE;
+  const list = libResults.slice(start, start + LIB_PAGE_SIZE);
+  const visible = new Set(list.map(book => book.id));
+  $('libLabel').textContent = LIB.size ? `библиотека · ${LIB.size}` : 'библиотека';
+  $('empty').hidden = LIB.size > 0;
+  $('fab').hidden = !LIB.size || !$('lib').classList.contains('on');
+  $('libNoResults').hidden = !LIB.size || count > 0;
+  $('libPages').hidden = !last;
+  $('libPrev').disabled = libPage === 0;
+  $('libNext').disabled = libPage === last;
+  $('libRange').textContent = `${start + 1}–${start + list.length} из ${count}`;
   $('grid').innerHTML = list.map(b => {
-    const u = coverUrl(b), pct = Math.round((b.pct || 0) * 100);
-    return `<div class="card" data-id="${b.id}">
+    const u = coverUrls.get(b.id), pct = Math.round((b.pct || 0) * 100);
+    return `<div class="card" data-id="${esc(b.id)}">
       <button class="cover" data-open style="${u ? `background-image:url('${u}')` : ''}" aria-label="${esc(b.title)}">
         ${u ? '' : `<div class="ph"><b>${esc((b.title || '?').trim().slice(0, 1).toUpperCase())}</b><span>${esc(b.title)}</span></div>`}
       </button>
@@ -2053,16 +2264,52 @@ function renderLib() {
       <div class="prog"><i style="width:${pct}%"></i></div>
       <div class="pc">${b.pct ? pct + '%' : 'новая'} · ${b.fmt.toUpperCase()}</div></div>`;
   }).join('');
-  $$('#grid .card').forEach(c => {
-    const id = c.dataset.id;
-    c.querySelector('[data-open]').onclick = () => openBook(id);
-    c.querySelector('[data-more]').onclick = e => { e.stopPropagation(); showCard(id); };
-  });
+  for (const [id, url] of coverUrls) {
+    if (visible.has(id)) continue;
+    if (url) URL.revokeObjectURL(url);
+    coverUrls.delete(id);
+  }
+  const missing = $$('#grid .card').filter(card => !coverUrls.has(card.dataset.id));
+  if (!missing.length) return;
+  const covers = new Map();
+  DB.tx('covers', 'readonly', store => {
+    for (const card of missing) {
+      const id = card.dataset.id;
+      const request = store.get(id);
+      request.onsuccess = () => covers.set(id, request.result || null);
+    }
+  }).then(() => {
+    if (token !== libRender) return;
+    for (const card of missing) {
+      const id = card.dataset.id, blob = covers.get(id);
+      const url = blob ? URL.createObjectURL(blob) : '';
+      coverUrls.set(id, url);
+      if (!url) continue;
+      const button = card.querySelector('[data-open]');
+      button.style.backgroundImage = `url("${url}")`;
+      button.replaceChildren();
+    }
+  }).catch(console.warn);
 }
-$('libQ').addEventListener('input', renderLib); $('libSort').addEventListener('change', () => { try { localStorage.setItem('wtir.sort', $('libSort').value); } catch (e) {} renderLib(); });
+function resetLibPage() { libPage = 0; $('lib').scrollTop = 0; renderLib(); }
+$('libQ').addEventListener('input', debounce(resetLibPage, 160));
+$('libSort').addEventListener('change', () => {
+  try { localStorage.setItem('wtir.sort', $('libSort').value); } catch (e) {}
+  resetLibPage();
+});
+function changeLibPage(delta) { libPage += delta; renderLibPage(); $('lib').scrollTop = 0; }
+$('libPrev').onclick = () => changeLibPage(-1);
+$('libNext').onclick = () => changeLibPage(1);
+$('grid').onclick = e => {
+  const button = e.target.closest('button');
+  const id = button?.closest('.card')?.dataset.id;
+  if (!id) return;
+  if (button.hasAttribute('data-open')) openBook(id);
+  else showCard(id);
+};
 
 async function showCard(id) {
-  const b = LIB.find(x => x.id === id); if (!b) return;
+  const b = LIB.get(id); if (!b) return;
   const notes = await DB.byBook(id);
   $('cardT').textContent = 'Книга';
   $('cardBody').innerHTML = `<div style="padding:14px 0"><div style="font-family:var(--disp);font-weight:800;font-size:1.5rem;letter-spacing:-.03em;line-height:1.15">${esc(b.title)}</div>
@@ -2081,46 +2328,65 @@ async function showCard(id) {
   $('cFile').onclick = async () => { const f = await DB.get('files', id); if (f) download(b.name || b.title, f.blob); };
   $('cDel').onclick = async () => {
     if (!confirm(`Удалить «${b.title}» вместе с заметками?`)) return;
-    await DB.del('books', id); await DB.del('files', id); await DB.delNotesOf(id);
-    URL.revokeObjectURL(coverUrls.get(id)); coverUrls.delete(id);
-    closePanels(); await loadLib(); toast('Удалено');
+    await DB.deleteBook(id);
+    LIB.delete(id);
+    closePanels(); renderLib(); toast('Удалено');
   };
   openPanel('pCard');
 }
 
 /* ============ импорт ============ */
-async function importFiles(files) {
-  files = [...files]; if (!files.length) return;
+let libraryQueue = Promise.resolve();
+function queueLibraryTask(work) {
+  const task = libraryQueue.then(work);
+  libraryQueue = task.catch(() => {});
+  return task;
+}
+function importFiles(files) {
+  const batch = [...files];
+  if (batch.length) return queueLibraryTask(() => importBatch(batch)).catch(console.error);
+}
+async function importBatch(files) {
   if (!await libraryReady) {
     alert('Не удалось добавить книгу: хранилище браузера недоступно.');
     return;
   }
-  let ok = 0, last = null;
-  for (const f of files) {
+  let ok = 0, last = null, parsed = null, failed = 0;
+  const errors = [];
+  for (const [i, f] of files.entries()) {
     try {
-      loading(true, f.name);
-      const buf = await f.arrayBuffer();
-      const id = bookId(buf, f.name);
-      const exists = LIB.find(b => b.id === id);
+      loading(true, files.length > 1 ? `${i + 1} / ${files.length} · ${f.name}` : f.name);
+      const id = await bookId(f);
+      const exists = LIB.get(id) || await DB.get('books', id);
       if (exists) {
+        LIB.set(id, exists);
         last = id;
-        if (files.length > 1) toast('Эта книга уже есть в библиотеке');
         continue;
       }
+      const buf = await f.arrayBuffer();
       const { fmt, book } = await parseAny(buf, f.name);
-      let cover = null; if (book.meta.cover) cover = await makeThumb(book.meta.cover);
-      const rec = { id, title: book.meta.title, author: book.meta.author, lang: book.meta.lang, fmt, name: f.name, size: f.size, cover, added: Date.now(), lastRead: 0, pct: 0, pos: null, readSec: 0 };
-      await DB.saveBook(rec, new Blob([buf], { type: f.type || 'application/octet-stream' }));
+      const cover = book.meta.cover ? await makeThumb(book.meta.cover) : null;
+      const rec = { id, title: book.meta.title, author: book.meta.author, lang: book.meta.lang, fmt, name: f.name, size: f.size, added: Date.now(), lastRead: 0, pct: 0, pos: null, readSec: 0 };
+      await DB.saveBook(rec, new Blob([buf], { type: f.type || 'application/octet-stream' }), cover);
+      LIB.set(id, rec);
+      if (files.length === 1) parsed = book;
       ok++; last = id;
     } catch (e) {
-      console.error(e); loading(false);
-      alert(`Не удалось открыть «${f.name}»:\n${e.message || e}`);
+      console.error(e);
+      failed++;
+      if (errors.length < 5) errors.push(`«${f.name}» · ${e.message || e}`);
+      if (e.name === 'QuotaExceededError') {
+        failed += files.length - i - 1;
+        break;
+      }
     }
   }
   loading(false);
-  await loadLib();
+  renderLib();
+  if (failed) alert(`Не удалось добавить книг: ${failed}\n${errors.join('\n')}`);
   if (ok) toast(ok === 1 ? 'Книга добавлена' : `Добавлено книг: ${ok}`);
-  if (files.length === 1 && last) await openBook(last);
+  else if (!failed && files.length > 1) toast('Все выбранные книги уже есть в библиотеке');
+  if (files.length === 1 && last && !R.book) await openBook(last, parsed);
 }
 const pick = () => $('file').click();
 $('fab').onclick = pick; $('btnAdd2').onclick = pick;
@@ -2132,19 +2398,22 @@ addEventListener('dragover', e => e.preventDefault());
 addEventListener('drop', e => { e.preventDefault(); dragN = 0; $('drop').classList.remove('on'); if (e.dataTransfer.files.length) importFiles(e.dataTransfer.files); });
 
 /* ============ открыть / закрыть книгу ============ */
-function showView(id) { $$('.view').forEach(v => v.classList.toggle('on', v.id === id)); $('fab').hidden = id !== 'lib' || !LIB.length; }
-async function openBook(id) {
+function showView(id) { $$('.view').forEach(v => v.classList.toggle('on', v.id === id)); $('fab').hidden = id !== 'lib' || !LIB.size; }
+async function openBook(id, parsed = null) {
   try {
     loading(true, 'Открываю…');
-    const rec = await DB.get('books', id), file = await DB.get('files', id);
-    if (!rec || !file) throw new Error('Файл книги не найден');
-    const { book } = await parseAny(await file.blob.arrayBuffer(), rec.name);
+    const [rec, file, notes] = await Promise.all([
+      DB.get('books', id), parsed ? null : DB.get('files', id), DB.byBook(id)
+    ]);
+    if (!rec || (!parsed && !file)) throw new Error('Файл книги не найден');
+    const book = parsed || (await parseAny(await file.blob.arrayBuffer(), rec.name)).book;
     ttsStop();
-    R.book = book; R.rec = rec; R.id = id; R.notes = await DB.byBook(id); R.back = null;
+    R.book = book; R.rec = rec; R.id = id; R.notes = notes; R.back = null;
+    notePage = 0;
     document.body.classList.add('nointro');
     showView('reader'); applyLook(); syncSettingsUi();
     $('tTitle').textContent = book.meta.title; $('tAuthor').textContent = book.meta.author || '';
-    renderToc(); renderNotes();
+    renderToc();
     try { await Promise.race([document.fonts.ready, sleep(1200)]); } catch (e) {}
     const p = rec.pos || { ch: 0, off: 0 };
     await showChapter(clamp(p.ch, 0, book.chapters.length - 1), rec.pos ? { off: p.off } : { page: 0 });
@@ -2159,20 +2428,36 @@ async function openBook(id) {
 }
 async function closeBook(fromPop) {
   if (!R.book) return;
+  clearSwipe(Boolean(swipe));
+  turnAnimation?.cancel();
   ttsStop(); closePanels(); closeNoteDlg();
   await saveNow();
-  for (const u of R.book.imgCache.values()) if (u) URL.revokeObjectURL(u);
-  R.book = null; R.rec = null; R.idx = null; flow.innerHTML = '';
+  R.book.releaseImages();
+  R.book = null; R.rec = null; R.id = null; R.notes = []; R.idx = null; flow.innerHTML = '';
+  $('tocList').replaceChildren(); $('nList').replaceChildren(); $('sRes').replaceChildren(); $('sq').value = '';
   showView('lib'); wakeSync();
   document.body.classList.remove('ui-off');
-  await loadLib();
+  renderLib();
   if (!fromPop) { try { if (history.state && history.state.reader) history.back(); } catch (e) {} }
 }
 addEventListener('popstate', () => { if (R.book) closeBook(true); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { saveNow(); ttsPauseOnHide(); } else wakeSync(); });
 addEventListener('pagehide', () => saveNow());
 function ttsPauseOnHide() { /* озвучка продолжает работать в фоне, если браузер позволяет */ }
-addEventListener('resize', debounce(() => { if (R.book) relayout(); }, 180));
+const resizeReader = debounce(relayout, 180);
+addEventListener('resize', () => {
+  if (swipe) clearSwipe(true);
+  resizeReader();
+});
+if (window.visualViewport) {
+  const syncZoom = () => {
+    const zoomed = visualViewport.scale > 1.01;
+    if (zoomed && swipe) clearSwipe(true);
+    vp.classList.toggle('zoomed', zoomed);
+  };
+  visualViewport.addEventListener('resize', syncZoom, { passive: true });
+  syncZoom();
+}
 
 /* учёт времени чтения */
 setInterval(() => {
@@ -2180,14 +2465,18 @@ setInterval(() => {
   R.rec.readSec = (R.rec.readSec || 0) + 1;
   if (R.rec.readSec % 20 === 0) saveNow();
 }, 1000);
-['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, () => { R.lastAct = Date.now(); }, { passive: true }));
+['pointerdown', 'keydown', 'wheel'].forEach(ev => addEventListener(ev, () => { R.lastAct = Date.now(); }, { passive: true }));
 
 /* ============ меню, резервные копии ============ */
 async function renderStats() {
-  const notes = await DB.all('notes'); const sec = LIB.reduce((s, b) => s + (b.readSec || 0), 0);
-  const done = LIB.filter(b => (b.pct || 0) > .97).length;
-  $('stats').innerHTML = `<div><b>${LIB.length}</b><span>книг</span></div><div><b>${done}</b><span>прочитано</span></div>
-    <div><b>${fmtDur(sec)}</b><span>время чтения</span></div><div><b>${notes.filter(n => n.type === 'hl').length}</b><span>выделений и заметок</span></div>`;
+  const highlights = await DB.noteCount('hl');
+  let sec = 0, done = 0;
+  for (const book of LIB.values()) {
+    sec += book.readSec || 0;
+    if (book.pct > .97) done++;
+  }
+  $('stats').innerHTML = `<div><b>${LIB.size}</b><span>книг</span></div><div><b>${done}</b><span>прочитано</span></div>
+    <div><b>${fmtDur(sec)}</b><span>время чтения</span></div><div><b>${highlights}</b><span>выделений и заметок</span></div>`;
   try {
     const est = navigator.storage && navigator.storage.estimate && await navigator.storage.estimate();
     $('mHint').textContent = (est ? `Занято на устройстве: ${(est.usage / 1048576).toFixed(1)} МБ. ` : '') + 'Данные хранятся только в этом браузере. Делай резервную копию — при очистке данных сайта книги и заметки пропадут.';
@@ -2196,50 +2485,184 @@ async function renderStats() {
 $('btnMenu').onclick = async () => { await renderStats(); syncSettingsUi(); openPanel('pMenu'); };
 $('mIntro').onclick = () => changeSet('intro', !SET.intro, false);
 $('mTheme').onclick = () => { const t = Object.keys(THEME_COLORS); changeSet('theme', t[(t.indexOf(SET.theme) + 1) % t.length], false); };
-$('mBackup').onclick = async () => {
-  const books = await DB.all('books'), notes = await DB.all('notes');
-  const data = { app: 'wtir', v: 1, ts: Date.now(), books: books.map(b => ({ ...b, cover: null })), notes, settings: SET };
-  download('wtir-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(data), 'application/json');
-};
-const b2d = blob => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
-$('mBackupFull').onclick = async () => {
+const BACKUP_MAGIC = 'WTIRB2\r\n';
+const BACKUP_HEADER_SIZE = BACKUP_MAGIC.length + 4;
+
+async function backupSnapshot(full) {
+  const data = { app: 'wtir', v: full ? 2 : 1, ts: Date.now(), settings: { ...SET } };
+  const files = new Map(), covers = new Map();
+  const stores = full ? ['books', 'notes', 'files', 'covers'] : ['books', 'notes'];
+  await DB.tx('books', 'readonly', (books, tx) => {
+    const bookRequest = books.getAll(), noteRequest = tx.objectStore('notes').getAll();
+    bookRequest.onsuccess = () => { data.books = bookRequest.result; };
+    noteRequest.onsuccess = () => { data.notes = noteRequest.result; };
+    if (full) {
+      for (const [store, target] of [['files', files], ['covers', covers]]) {
+        const request = tx.objectStore(store).openCursor();
+        request.onsuccess = () => {
+          const cursor = request.result;
+          if (!cursor) return;
+          const blob = store === 'files' ? cursor.value.blob : cursor.value;
+          if (blob instanceof Blob) target.set(cursor.primaryKey, blob);
+          cursor.continue();
+        };
+      }
+    }
+  }, stores);
+  return { data, files, covers };
+}
+
+function packBackup(data, files, covers) {
+  const parts = [];
+  const describe = blob => {
+    if (!blob) return null;
+    parts.push(blob);
+    return { size: blob.size, type: blob.type };
+  };
+  data.assets = data.books.filter(book => files.has(book.id)).map(book => ({
+    id: book.id, file: describe(files.get(book.id)), cover: describe(covers.get(book.id))
+  }));
+  const manifest = new TextEncoder().encode(JSON.stringify(data));
+  if (manifest.length > 0xffffffff) throw new Error('В копии слишком много метаданных');
+  const header = new Uint8Array(BACKUP_HEADER_SIZE);
+  header.set(new TextEncoder().encode(BACKUP_MAGIC));
+  new DataView(header.buffer).setUint32(BACKUP_MAGIC.length, manifest.length, true);
+  return new Blob([header, manifest, ...parts], { type: 'application/octet-stream' });
+}
+
+async function saveBackup(full) {
   loading(true, 'Собираю копию…');
   try {
-    const books = await DB.all('books'), notes = await DB.all('notes'), files = [];
-    for (const b of books) { const f = await DB.get('files', b.id); if (f) files.push({ id: b.id, data: await b2d(f.blob) }); }
-    const bk = []; for (const b of books) bk.push({ ...b, cover: b.cover ? await b2d(b.cover) : null });
-    download('wtir-full-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'wtir', v: 1, full: true, ts: Date.now(), books: bk, notes, files, settings: SET }), 'application/json');
+    const { data, files, covers } = await backupSnapshot(full);
+    const date = new Date().toISOString().slice(0, 10);
+    if (full) download(`wtir-full-${date}.wtir`, packBackup(data, files, covers));
+    else download(`wtir-backup-${date}.json`, JSON.stringify(data), 'application/json');
   } catch (e) { alert('Не удалось создать копию: ' + e.message); }
-  loading(false);
-};
-$('mRestore').onclick = () => $('restoreFile').click();
-$('restoreFile').onchange = async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try {
-    loading(true, 'Восстанавливаю…');
-    const d = JSON.parse(await f.text()); if (d.app !== 'wtir') throw new Error('Это не резервная копия WTIR');
-    const d2b = u => fetch(u).then(r => r.blob());
-    const have = new Set(LIB.map(b => b.id));
-    let nb = 0, nn = 0;
-    const fileMap = {}; (d.files || []).forEach(x => fileMap[x.id] = x.data);
-    for (const b of d.books || []) {
-      if (b.cover && typeof b.cover === 'string') b.cover = await d2b(b.cover);
-      if (have.has(b.id)) {
-        const cur = LIB.find(x => x.id === b.id);
-        if ((b.lastRead || 0) > (cur.lastRead || 0)) { cur.pos = b.pos; cur.pct = b.pct; cur.lastRead = b.lastRead; cur.readSec = Math.max(cur.readSec || 0, b.readSec || 0); await DB.put('books', cur); }
-      } else if (fileMap[b.id]) { await DB.put('files', { id: b.id, blob: await d2b(fileMap[b.id]) }); await DB.put('books', b); nb++; }
+  finally { loading(false); }
+}
+$('mBackup').onclick = () => saveBackup(false);
+$('mBackupFull').onclick = () => saveBackup(true);
+
+async function readBackup(source) {
+  const header = await source.slice(0, BACKUP_HEADER_SIZE).arrayBuffer();
+  const binary = new TextDecoder().decode(header.slice(0, BACKUP_MAGIC.length)) === BACKUP_MAGIC;
+  let data, offset;
+  if (binary) {
+    if (header.byteLength !== BACKUP_HEADER_SIZE) throw new Error('Резервная копия обрывается в заголовке');
+    const length = new DataView(header).getUint32(BACKUP_MAGIC.length, true);
+    offset = BACKUP_HEADER_SIZE + length;
+    if (offset > source.size) throw new Error('Метаданные резервной копии обрываются');
+    data = JSON.parse(await source.slice(BACKUP_HEADER_SIZE, offset).text());
+  } else {
+    data = JSON.parse(await source.text());
+  }
+  if (data?.app !== 'wtir' || data.v !== (binary ? 2 : 1) ||
+      !Array.isArray(data.books) || !Array.isArray(data.notes)) {
+    throw new Error('Неподдерживаемая резервная копия WTIR');
+  }
+  const invalidBook = book => !book || typeof book.id !== 'string' || !book.id ||
+    typeof book.title !== 'string' || typeof book.fmt !== 'string';
+  if (data.books.some(invalidBook) ||
+      data.notes.some(note => !note || typeof note.id !== 'string' || typeof note.book !== 'string')) {
+    throw new Error('Неверные записи в резервной копии WTIR');
+  }
+  const assets = new Map();
+  if (binary) {
+    if (!Array.isArray(data.assets)) throw new Error('В резервной копии отсутствует список файлов');
+    const takeBlob = part => {
+      if (!Number.isSafeInteger(part?.size) || part.size < 0 || part.size > source.size - offset) {
+        throw new Error('Неверный размер файла в резервной копии');
+      }
+      const end = offset + part.size;
+      const blob = source.slice(offset, end, typeof part.type === 'string' ? part.type : '');
+      offset = end;
+      return blob;
+    };
+    for (const entry of data.assets) {
+      if (!entry || typeof entry.id !== 'string' || assets.has(entry.id)) throw new Error('Неверный список файлов в резервной копии');
+      assets.set(entry.id, { file: takeBlob(entry.file), cover: entry.cover ? takeBlob(entry.cover) : null });
     }
-    const all = new Set((await DB.all('notes')).map(n => n.id));
-    for (const n of d.notes || []) if (!all.has(n.id) && (have.has(n.book) || fileMap[n.book])) { await DB.put('notes', n); nn++; }
-    await loadLib(); loading(false); closePanels();
-    toast(`Восстановлено: книг ${nb}, заметок ${nn}`, 3500);
-  } catch (err) { loading(false); alert('Не удалось восстановить: ' + (err.message || err)); }
+    if (offset !== source.size) throw new Error('Размер резервной копии не совпадает с её содержимым');
+  } else {
+    for (const item of data.files || []) assets.set(item.id, { file: item.data });
+  }
+  return { data, assets, binary };
+}
+
+async function restoreNotes(notes) {
+  const seen = new Set(), pending = [];
+  for (const note of notes) {
+    if (!LIB.has(note.book) || seen.has(note.id)) continue;
+    seen.add(note.id);
+    pending.push(note);
+  }
+  let added = 0;
+  for (let i = 0; i < pending.length; i += 250) {
+    await DB.tx('notes', 'readwrite', store => {
+      for (const note of pending.slice(i, i + 250)) {
+        const request = store.getKey(note.id);
+        request.onsuccess = () => {
+          if (request.result === undefined) {
+            store.add(note);
+            added++;
+          }
+        };
+      }
+    });
+  }
+  return added;
+}
+
+async function restoreBackup(source) {
+  const { data, assets, binary } = await readBackup(source);
+  await loadLib();
+  const decode = async value => {
+    if (typeof value !== 'string' || !value.startsWith('data:')) throw new Error('Повреждён файл в резервной копии');
+    return (await fetch(value)).blob();
+  };
+  let books = 0;
+  for (const { cover, ...book } of data.books) {
+    const current = LIB.get(book.id);
+    if (current) {
+      if ((book.lastRead || 0) > (current.lastRead || 0)) {
+        const record = { ...current, pos: book.pos, pct: book.pct, lastRead: book.lastRead,
+          readSec: Math.max(current.readSec || 0, book.readSec || 0) };
+        await DB.put('books', record);
+        LIB.set(book.id, record);
+      } else LIB.set(book.id, current);
+      continue;
+    }
+    const asset = assets.get(book.id);
+    if (!asset?.file) continue;
+    const blob = binary ? asset.file : await decode(asset.file);
+    const image = binary ? asset.cover : cover ? await decode(cover) : null;
+    await DB.saveBook(book, blob, image);
+    LIB.set(book.id, book);
+    books++;
+  }
+  return { books, notes: await restoreNotes(data.notes) };
+}
+$('mRestore').onclick = () => $('restoreFile').click();
+$('restoreFile').onchange = e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  return queueLibraryTask(async () => {
+    loading(true, 'Восстанавливаю…');
+    try {
+      const { books, notes } = await restoreBackup(f);
+      closePanels();
+      toast(`Восстановлено: книг ${books}, заметок ${notes}`, 3500);
+    } catch (err) { alert('Не удалось восстановить: ' + (err.message || err)); }
+    finally { renderLib(); loading(false); }
+  });
 };
 $('mWipe').onclick = async () => {
   if (!confirm('Удалить ВСЕ книги, заметки и прогресс на этом устройстве?')) return;
-  await DB.clear('books'); await DB.clear('files'); await DB.clear('notes');
-  try { localStorage.removeItem('wtir.speed'); } catch (e) {}
-  await loadLib(); closePanels(); toast('Всё удалено');
+  await queueLibraryTask(async () => {
+    await DB.clearAll();
+    LIB.clear();
+    try { localStorage.removeItem('wtir.speed'); } catch (e) {}
+    renderLib(); closePanels(); toast('Всё удалено');
+  });
 };
 
 /* ============ PWA ============ */
@@ -2269,13 +2692,37 @@ if (location.protocol === 'file:') { try { $('appleIcon').href = drawIcon(180); 
 
 /* ============ запуск ============ */
 function startIntro() {
-  $$('.grow').forEach(el => el.style.setProperty('--w', el.firstElementChild.getBoundingClientRect().width + 'px'));
+  const intro = $('intro');
+  if (intro.clientWidth) {
+    const logo = intro.querySelector('.logo');
+    const parts = [...logo.children];
+    const fit = () => {
+      logo.style.fontSize = '';
+      const { paddingLeft, paddingRight } = getComputedStyle(intro);
+      const available = intro.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight);
+      const fullWidth = parts.reduce((width, part) => width + (part.firstElementChild || part).getBoundingClientRect().width, 0);
+      if (available > 0 && fullWidth > available) {
+        const baseSize = parseFloat(getComputedStyle(logo).fontSize);
+        logo.style.fontSize = baseSize * (available - 1) / fullWidth + 'px';
+      }
+      for (const part of parts) {
+        if (part.firstElementChild) part.style.setProperty('--w', part.firstElementChild.getBoundingClientRect().width + 'px');
+      }
+    };
+    fit();
+    const observer = new ResizeObserver(() => {
+      if (intro.clientWidth) fit(); else observer.disconnect();
+    });
+    observer.observe(intro);
+    document.fonts.ready.then(() => { if (intro.clientWidth) fit(); });
+    logo.addEventListener('animationend', e => { if (e.target === logo) observer.disconnect(); });
+  }
   document.body.classList.add('go');
 }
 async function init() {
   applyLook(); syncSettingsUi();
   try { const s = localStorage.getItem('wtir.sort'); if (s) $('libSort').value = s; } catch (e) {}
-  const skip = !SET.intro;
+  const skip = !SET.intro || reduced.matches;
   if (skip) document.body.classList.add('nointro');
   document.body.addEventListener('click', () => document.body.classList.add('nointro'), { once: true });
   try { await DB.open(); await loadLib(); }
