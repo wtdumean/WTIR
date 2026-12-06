@@ -100,7 +100,8 @@ body.nointro .lib-inner{animation-delay:0s}
 .search input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:.85rem;color:var(--fg)}
 .search:focus-within{border-color:var(--fg)}
 select.sel{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-size:.72rem;letter-spacing:.06em;outline:0;color:var(--fg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:26px 16px;padding-top:.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,132px),1fr));gap:26px 16px;padding-top:.6rem}
+@media(max-width:380px){.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,112px),1fr));column-gap:12px}}
 .lib-pages{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px;color:var(--dim);font-size:.75rem}
 .lib-pages button:disabled{opacity:.4;cursor:default}
 .card{position:relative;text-align:left;display:block}
@@ -129,12 +130,13 @@ select.sel{background:var(--bg);border:1px solid var(--line);border-radius:999px
 .run span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #runhead{top:calc(var(--sat) + 12px)}
 #runfoot{bottom:calc(var(--sab) + 12px)}
-#vp{position:absolute;top:calc(var(--sat) + 40px);bottom:calc(var(--sab) + 40px);overflow:hidden;touch-action:pan-y pinch-zoom}
+#vp{position:absolute;top:var(--reader-top,calc(var(--sat) + 64px));bottom:var(--reader-bottom,calc(var(--sab) + 84px));overflow:hidden;touch-action:pan-y pinch-zoom}
+.ui-off #vp{top:calc(var(--sat) + 40px);bottom:calc(var(--sab) + 46px)}
 #vp.scroll{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 #vp.zoomed{touch-action:manipulation}
 #flow{font-family:var(--rf);font-size:var(--rs);line-height:var(--rl);color:var(--text);height:100%;overflow-wrap:break-word;-webkit-user-select:text;user-select:text;text-align:left;font-kerning:normal}
-#vp.scroll #flow{height:auto;padding-bottom:12vh}
-#endcap{display:flex;margin:0 auto 30vh}#endcap[hidden]{display:none}
+#vp.scroll #flow{height:auto;padding-bottom:clamp(20px,5vh,48px)}
+#endcap{display:flex;margin:0 auto 24px}#endcap[hidden]{display:none}
 #flow.just{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 #flow p{margin:0;text-indent:1.5em}
 #flow.sp p{text-indent:0;margin-bottom:.8em}
@@ -165,15 +167,26 @@ select.sel{background:var(--bg);border:1px solid var(--line);border-radius:999px
 #bm.on{opacity:.9}
 #dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:95}
 .bar{position:absolute;left:0;right:0;z-index:10;background:var(--bg);transition:transform .35s var(--ease)}
-#top{top:0;padding:calc(var(--sat) + 6px) calc(var(--sar) + 10px) 6px calc(var(--sal) + 10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px}
-#top .ttl{flex:1;min-width:0;padding:0 8px}
+#top{top:0;padding:calc(var(--sat) + 6px) calc(var(--sar) + 10px) 6px calc(var(--sal) + 10px);border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px}
+#top .ttl{min-width:0;padding:0 8px}
+.reader-actions{display:flex;gap:4px}
+@media(max-width:540px){
+  #top{grid-template-columns:auto minmax(0,1fr)}
+  .reader-actions{grid-column:1/-1;justify-content:space-between;gap:0;border-top:1px solid var(--line);padding-top:4px}
+  .reader-actions .ib{width:clamp(35px,13vw,42px)}
+}
 #top .ttl b{display:block;font-family:var(--disp);font-weight:800;font-size:1rem;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #top .ttl span{display:block;font-size:.66rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bot{bottom:0;padding:12px calc(var(--sar) + 18px) calc(var(--sab) + 10px) calc(var(--sal) + 18px);border-top:1px solid var(--line)}
 body.ui-off #top{transform:translateY(-105%)}
 body.ui-off #bot{transform:translateY(105%)}
 .bot-row{display:flex;align-items:center;gap:6px}
-.bot-info{display:flex;justify-content:space-between;font-size:.66rem;color:var(--dim);letter-spacing:.06em;margin-top:2px;font-variant-numeric:tabular-nums;gap:10px}
+.bot-info{display:flex;justify-content:space-between;min-height:1.35em;font-size:.72rem;line-height:1.35;color:var(--dim);letter-spacing:.04em;margin-top:2px;font-variant-numeric:tabular-nums;gap:10px}
+.bot-info span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bReturn{margin:0 auto 4px;display:flex;width:fit-content;min-height:32px}
+#bShowControls{position:absolute;z-index:11;bottom:calc(var(--sab) + 4px);right:calc(var(--sar) + 8px);width:38px;height:38px;border:1px solid var(--line);background:var(--bg)}
+.ui-off #runfoot{right:calc(var(--sar) + 60px)}
+.ib:disabled{opacity:.35;cursor:default}
 input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:28px;background:transparent;outline:0;min-width:0}
 input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line);border-radius:2px}
 input[type=range]::-moz-range-track{height:2px;background:var(--line)}
@@ -185,9 +198,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 #backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:39}
 #backdrop.on{opacity:1;pointer-events:auto}
 .panel{position:fixed;z-index:40;background:var(--bg);display:flex;flex-direction:column;transition:transform .4s var(--ease);
-  left:0;right:0;bottom:0;max-height:84vh;height:84vh;border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%);padding-bottom:var(--sab)}
+  left:0;right:0;bottom:var(--keyboard-inset,0px);height:min(84vh,calc(var(--visible-height,100vh) - var(--sat) - 12px));border-top:1px solid var(--line);border-radius:18px 18px 0 0;transform:translateY(105%);padding-bottom:var(--sab)}
 .panel.on{transform:none}
-@media(min-width:800px){.panel{left:auto;top:0;bottom:0;right:0;width:430px;max-height:none;height:auto;border-radius:0;border-top:0;border-left:1px solid var(--line);transform:translateX(105%);padding-top:var(--sat)}}
+@media(min-width:800px){.panel{left:auto;top:0;right:0;width:430px;height:auto;border-radius:0;border-top:0;border-left:1px solid var(--line);transform:translateX(105%);padding-top:var(--sat)}}
 @media(max-width:799px){
   .panel.on .ph-head{position:relative;touch-action:pan-x pinch-zoom}
   .panel.on .ph-head::before{content:"";position:absolute;top:6px;left:50%;width:30px;height:3px;transform:translateX(-50%);border-radius:999px;background:var(--dim);pointer-events:none}
@@ -195,7 +208,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 }
 .ph-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 12px 22px;border-bottom:1px solid var(--line)}
 .ph-head h3{font-family:var(--disp);font-weight:800;font-size:1.35rem;letter-spacing:-.03em}
-.ph-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 22px 28px}
+.ph-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px 22px 28px}
 .row{padding:14px 0;border-bottom:1px solid var(--line)}
 .row .label{display:block;margin-bottom:10px}
 .row .val{float:right;color:var(--fg);letter-spacing:.06em}
@@ -215,15 +228,18 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .li:hover{color:var(--fg)}
 .li small{color:var(--dim);font-size:.66rem;float:right;margin-left:12px;margin-top:2px;font-variant-numeric:tabular-nums}
 .li.cur{font-weight:500}.li.cur::before{content:"→ ";color:var(--dim)}
-.li .sn{color:var(--dim);display:block;margin-top:4px;font-size:.72rem;line-height:1.5}
-.li .sn b{color:var(--fg);font-weight:500}
+.li .sn{color:var(--text);display:block;margin-top:4px;font-family:var(--rf);font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+.li .sn b{color:var(--fg);background:var(--soft);font-weight:700}
 .q-in{display:flex;gap:8px;align-items:center;padding:14px 0 8px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
-.q-in input{flex:1;background:none;border:0;outline:0;font-size:.95rem}
+.q-in input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:.95rem}
+.q-in:focus-within{border-color:var(--fg)}
+.search-clear{flex:none;width:34px;height:34px}
+.search-clear .i{width:16px;height:16px}
 .tabs{display:flex;gap:6px;padding:12px 0 4px;overflow-x:auto}
 .tabs button{padding:7px 12px;border:1px solid var(--line);border-radius:999px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .tabs button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .nt{padding:16px 0;border-bottom:1px solid var(--line)}
-.nt blockquote{border-left:3px solid var(--cc,#facc15);padding-left:12px;font-family:var(--rf);font-size:.95rem;line-height:1.5;color:var(--text);cursor:pointer}
+.nt .note-jump{display:block;width:100%;border-left:3px solid var(--cc,#facc15);padding-left:12px;font-family:var(--rf);font-size:.95rem;line-height:1.5;color:var(--text);text-align:left;overflow-wrap:anywhere}
 .nt .nn{margin-top:10px;font-size:.78rem;line-height:1.55;color:var(--fg);white-space:pre-wrap;word-break:break-word}
 .nt .mt{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:.64rem;color:var(--dim);letter-spacing:.06em;gap:8px}
 .nt .mt span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -237,7 +253,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .stat span{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 
 /* floating */
-#seltool{position:fixed;z-index:30;display:none;align-items:center;gap:2px;padding:5px 8px;background:var(--soft);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+#seltool{position:fixed;z-index:30;display:none;align-items:center;justify-content:center;flex-wrap:wrap;max-width:calc(100vw - 16px);gap:2px;padding:5px 8px;background:var(--soft);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
 #seltool.on{display:flex;animation:pop .25s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}}
 .cd{width:28px;height:28px;display:grid;place-items:center}
@@ -245,7 +261,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 .cd.on i{outline:2px solid var(--fg);outline-offset:2px}
 #seltool .sep{width:1px;height:20px;background:var(--line);margin:0 4px}
 #seltool .ib{width:34px;height:34px}
-.dlg{position:fixed;z-index:42;left:50%;top:14vh;width:min(92vw,480px);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.35s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.dlg{--dlg-gap:max(var(--sat),min(8vh,56px));position:fixed;z-index:42;left:50%;top:calc(var(--visible-top,0px) + var(--dlg-gap));max-height:calc(var(--visible-height,100vh) - var(--dlg-gap) - max(var(--sab),12px));overflow:auto;overscroll-behavior:contain;width:min(92vw,480px);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;transition:opacity .25s var(--ease),transform .25s var(--ease);box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .dlg.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .dlg blockquote{border-left:3px solid var(--cc,#facc15);padding-left:12px;font-family:var(--rf);font-size:.9rem;line-height:1.5;color:var(--dim);max-height:96px;overflow:auto;margin:14px 0}
 .dlg textarea{width:100%;min-height:110px;resize:vertical;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.85rem;line-height:1.55;outline:0}
@@ -259,11 +275,17 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 #loading.on{display:grid}
 #loading b{font-family:var(--disp);font-weight:800;font-size:2rem;letter-spacing:-.04em;display:block;animation:blink 1.1s infinite alternate}
 #loading span{font-size:.7rem;color:var(--dim);letter-spacing:.14em;text-transform:uppercase;margin-top:8px;display:block}
+:where(button,select,a,input[type=range]):focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.sel:focus-visible{outline:2px solid var(--fg)}
+#sVoice{width:100%;text-overflow:ellipsis}
+#voiceHint{padding:8px 0 0}
+#vp:focus-visible{outline:1px solid var(--dim);outline-offset:4px}
 @keyframes blink{from{opacity:.25}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){
   body::after{animation:none}
   body.go .lib-inner{animation:none;opacity:1;transform:none}
-  .bar,.panel{transition:none}
+  .bar,.panel,.dlg{transition:none}
+  #seltool.on,#loading b{animation:none}
 }
 </style>
 </head>
@@ -304,46 +326,49 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
       </div>
       <button class="ib" id="btnMenu" aria-label="Меню"><svg class="i"><use href="#i-more"/></svg></button>
     </div>
-    <div class="lib-tools">
-      <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="libQ" placeholder="поиск по библиотеке" autocomplete="off"></label>
+    <div class="lib-tools" id="libTools" hidden>
+      <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="libQ" aria-label="Поиск по библиотеке" placeholder="Поиск по библиотеке" autocomplete="off"><button class="ib search-clear" id="libClear" aria-label="Очистить поиск по библиотеке" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
       <select class="sel" id="libSort" aria-label="Сортировка">
         <option value="recent">недавние</option><option value="title">название</option><option value="author">автор</option><option value="added">добавлено</option><option value="progress">прогресс</option>
       </select>
     </div>
     <div class="grid" id="grid"></div>
-    <p class="hint" id="libNoResults" hidden>По этому запросу книг нет.</p>
+    <p class="hint" id="libNoResults" role="status" hidden>По этому запросу книг нет.</p>
     <nav class="lib-pages" id="libPages" aria-label="Страницы библиотеки" hidden>
       <button class="btn" id="libPrev">Назад</button><span id="libRange" role="status"></span><button class="btn" id="libNext">Вперёд</button>
     </nav>
     <div class="empty" id="empty" hidden>
-      <div class="label">пока пусто</div>
       <h3>Добавь первую книгу</h3>
       <p>Форматы: FB2, FB2.ZIP, EPUB, MOBI / AZW / PRC, TXT.<br>Перетащи файл в окно или нажми кнопку. Всё хранится только на этом устройстве.</p>
       <button class="btn solid" id="btnAdd2"><svg class="i"><use href="#i-plus"/></svg>Выбрать файл</button>
     </div>
   </div>
 </main>
-<button class="btn solid" id="fab" hidden><svg class="i"><use href="#i-plus"/></svg>Книга</button>
+<button class="btn solid" id="fab" hidden><svg class="i"><use href="#i-plus"/></svg>Добавить книгу</button>
 <input type="file" id="file" multiple hidden accept=".fb2,.epub,.mobi,.azw,.azw3,.prc,.txt,.zip,.fb2.zip,application/epub+zip,application/x-fictionbook+xml,application/x-mobipocket-ebook,text/plain,application/zip">
 
 <!-- ЧИТАЛКА -->
-<section id="reader" class="view">
+<section id="reader" class="view" aria-labelledby="tTitle">
   <div id="stage">
     <div class="run" id="runhead"><span id="rhL"></span><span id="rhR"></span></div>
-    <div id="vp"><div id="flow"></div><button class="btn" id="endcap" hidden>Следующая глава</button></div>
+    <div id="vp" tabindex="0" role="region" aria-label="Текст книги"><div id="flow"></div><button class="btn" id="endcap" hidden>Следующая глава</button></div>
     <div class="run" id="runfoot"><span id="rfL"></span><span id="rfR"></span></div>
     <div id="bm"></div>
   </div>
   <header class="bar" id="top">
-    <button class="ib" id="bBack" aria-label="Назад"><svg class="i"><use href="#i-back"/></svg></button>
+    <button class="ib" id="bBack" aria-label="В библиотеку"><svg class="i"><use href="#i-back"/></svg></button>
     <div class="ttl"><b id="tTitle"></b><span id="tAuthor"></span></div>
-    <button class="ib" id="bToc" aria-label="Оглавление"><svg class="i"><use href="#i-toc"/></svg></button>
-    <button class="ib" id="bSearch" aria-label="Поиск"><svg class="i"><use href="#i-search"/></svg></button>
-    <button class="ib" id="bNotes" aria-label="Заметки"><svg class="i"><use href="#i-note"/></svg></button>
-    <button class="ib" id="bBm" aria-label="Закладка"><svg class="i"><use href="#i-bm"/></svg></button>
-    <button class="ib" id="bSet" aria-label="Настройки"><svg class="i"><use href="#i-set"/></svg></button>
+    <div class="reader-actions" role="group" aria-label="Инструменты чтения">
+      <button class="ib" id="bToc" aria-label="Оглавление"><svg class="i"><use href="#i-toc"/></svg></button>
+      <button class="ib" id="bSearch" aria-label="Поиск по книге"><svg class="i"><use href="#i-search"/></svg></button>
+      <button class="ib" id="bNotes" aria-label="Заметки"><svg class="i"><use href="#i-note"/></svg></button>
+      <button class="ib" id="bBm" aria-label="Закладка" aria-pressed="false"><svg class="i"><use href="#i-bm"/></svg></button>
+      <button class="ib" id="bSet" aria-label="Настройки чтения"><svg class="i"><use href="#i-set"/></svg></button>
+      <button class="ib" id="bHideControls" aria-label="Скрыть панель чтения"><svg class="i"><use href="#i-menu"/></svg></button>
+    </div>
   </header>
   <footer class="bar" id="bot">
+    <button class="btn" id="bReturn" hidden>К месту чтения</button>
     <div class="bot-row">
       <button class="ib" id="bPrevCh" aria-label="Предыдущая глава"><svg class="i" style="transform:scaleX(-1)"><use href="#i-next"/></svg></button>
       <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Позиция в книге">
@@ -352,14 +377,15 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     </div>
     <div class="bot-info"><span id="biL"></span><span id="biR"></span></div>
   </footer>
+  <button class="ib" id="bShowControls" aria-label="Показать панель чтения" aria-controls="top bot" hidden><svg class="i"><use href="#i-menu"/></svg></button>
 </section>
 
-<div id="backdrop"></div>
+<div id="backdrop" aria-hidden="true"></div>
 
 <aside class="panel" id="pToc"><div class="ph-head"><h3>Оглавление</h3><button class="ib" data-close><svg class="i"><use href="#i-x"/></svg></button></div><div class="ph-body" id="tocList"></div></aside>
 
 <aside class="panel" id="pSearch"><div class="ph-head"><h3>Поиск</h3><button class="ib" data-close><svg class="i"><use href="#i-x"/></svg></button></div>
-  <div class="ph-body"><div class="q-in"><svg class="i" style="color:var(--dim)"><use href="#i-search"/></svg><input id="sq" placeholder="слово или фраза" autocomplete="off" enterkeyhint="search"></div><div id="sRes"></div></div></aside>
+  <div class="ph-body"><div class="q-in"><svg class="i" style="color:var(--dim)" aria-hidden="true"><use href="#i-search"/></svg><input id="sq" aria-label="Поиск по книге" placeholder="Слово или фраза" autocomplete="off" enterkeyhint="search"><button class="ib search-clear" id="sqClear" aria-label="Очистить поиск по книге" hidden><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button></div><p class="hint" id="searchStatus" role="status"></p><div id="sRes"></div></div></aside>
 
 <aside class="panel" id="pNotes"><div class="ph-head"><h3>Заметки</h3><button class="ib" data-close><svg class="i"><use href="#i-x"/></svg></button></div>
   <div class="ph-body"><div class="tabs" id="nTabs"><button data-f="all" class="on">Все</button><button data-f="note">Заметки</button><button data-f="hl">Выделения</button><button data-f="bm">Закладки</button></div><div id="nList"></div>
@@ -373,9 +399,9 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <div class="row"><span class="label">тема</span><div class="sw" id="sTheme">
       <button data-v="dark" style="background:#000;color:#ddd">Aa</button><button data-v="graphite" style="background:#17171a;color:#ddd">Aa</button><button data-v="sepia" style="background:#f0e6d0;color:#3a2f1f">Aa</button><button data-v="paper" style="background:#f5f5f3;color:#111">Aa</button></div></div>
     <div class="row"><span class="label">шрифт</span><div class="seg" id="sFont"><button data-v="serif">Serif</button><button data-v="sans">Sans</button><button data-v="mono">Mono</button></div></div>
-    <div class="row"><span class="label">размер <b class="val" id="vSize"></b></span><input type="range" id="sSize" min="12" max="36" step="1"></div>
-    <div class="row"><span class="label">межстрочный <b class="val" id="vLh"></b></span><input type="range" id="sLh" min="1.2" max="2.2" step=".05"></div>
-    <div class="row"><span class="label">поля <b class="val" id="vMx"></b></span><input type="range" id="sMx" min="8" max="90" step="2"></div>
+    <div class="row"><span class="label">размер <b class="val" id="vSize"></b></span><input type="range" id="sSize" aria-label="Размер текста" min="12" max="36" step="1"></div>
+    <div class="row"><span class="label">межстрочный <b class="val" id="vLh"></b></span><input type="range" id="sLh" aria-label="Межстрочный интервал" min="1.2" max="2.2" step=".05"></div>
+    <div class="row"><span class="label">поля <b class="val" id="vMx"></b></span><input type="range" id="sMx" aria-label="Поля текста" min="8" max="90" step="2"></div>
     <div class="row"><span class="label">режим</span><div class="seg" id="sMode"><button data-v="paged">Страницы</button><button data-v="scroll">Прокрутка</button></div></div>
     <button class="tg" id="sJust"><span>Выравнивание по ширине + переносы</span><i class="sl"></i></button>
     <button class="tg" id="sIndent"><span>Красная строка<small>выкл. — абзацы через интервал</small></span><i class="sl"></i></button>
@@ -384,8 +410,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
     <button class="tg" id="sTap"><span>Тап по краям листает<small>левый край — назад, правый — вперёд</small></span><i class="sl"></i></button>
     <button class="tg" id="sVol"><span>Листать клавишами (← → пробел)</span><i class="sl"></i></button>
     <button class="tg" id="sWake"><span>Не гасить экран</span><i class="sl"></i></button>
-    <div class="row"><span class="label">яркость <b class="val" id="vBr"></b></span><input type="range" id="sBr" min="0" max="70" step="1"></div>
-    <div class="row"><span class="label">скорость озвучки <b class="val" id="vRate"></b></span><input type="range" id="sRate" min=".6" max="2" step=".1"></div>
+    <div class="row"><span class="label">яркость <b class="val" id="vBr"></b></span><input type="range" id="sBr" aria-label="Затемнение экрана" min="0" max="70" step="1"></div>
+    <div class="row"><span class="label">скорость озвучки <b class="val" id="vRate"></b></span><input type="range" id="sRate" aria-label="Скорость озвучки" min=".6" max="2" step=".1"></div>
+    <div class="row"><label class="label" for="sVoice">Голос озвучки</label><select class="sel" id="sVoice" aria-describedby="voiceHint"><option value="">Автовыбор</option></select><p class="hint" id="voiceHint"></p></div>
+    <button class="tg" id="sExpressive"><span>Выразительное чтение<small>Паузы между абзацами и мягкие изменения темпа</small></span><i class="sl"></i></button>
     <div class="hint">Свайп влево или вправо листает страницы, а в режиме прокрутки переключает главы. Тап по центру открывает меню, долгий тап по слову выделяет текст. Клавиши: ← → пробел, +/− размер, F — меню, T — тема.</div>
   </div></aside>
 
@@ -422,10 +450,10 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
 <div class="dlg" id="dNote">
   <div class="label">заметка</div>
   <blockquote id="dnQuote"></blockquote>
-  <textarea id="dnText" placeholder="Что ты об этом думаешь?"></textarea>
+  <textarea id="dnText" aria-label="Текст заметки" placeholder="Что ты об этом думаешь?"></textarea>
   <div class="dots" id="dnDots">
-    <button class="cd" data-c="0" style="--c:#facc15"><i></i></button><button class="cd" data-c="1" style="--c:#4ade80"><i></i></button>
-    <button class="cd" data-c="2" style="--c:#60a5fa"><i></i></button><button class="cd" data-c="3" style="--c:#f472b6"><i></i></button>
+    <button class="cd" data-c="0" style="--c:#facc15" aria-label="Жёлтый"><i></i></button><button class="cd" data-c="1" style="--c:#4ade80" aria-label="Зелёный"><i></i></button>
+    <button class="cd" data-c="2" style="--c:#60a5fa" aria-label="Синий"><i></i></button><button class="cd" data-c="3" style="--c:#f472b6" aria-label="Розовый"><i></i></button>
   </div>
   <div class="acts"><button class="btn danger" id="dnDel">Удалить</button><button class="btn" id="dnCancel">Отмена</button><button class="btn solid" id="dnSave">Сохранить</button></div>
 </div>
@@ -434,8 +462,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   <div class="acts"><button class="btn" id="fnClose">Закрыть</button><button class="btn solid" id="fnGo">Перейти</button></div></div>
 
 <div id="dim"></div>
-<div id="toast"></div>
-<div id="loading"><div><b>Загрузка…</b><span id="loadMsg"></span></div></div>
+<div id="toast" role="status"></div>
+<div id="loading" role="status"><div><b>Загрузка…</b><span id="loadMsg"></span></div></div>
 <div id="drop">Отпусти, чтобы добавить</div>
 
 <script>
@@ -450,9 +478,13 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const debounce = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
 const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+function setPressed(button, on) {
+  button.classList.toggle('on', on);
+  button.setAttribute('aria-pressed', String(on));
+}
 
 function setupScrollbars() {
-  for (const area of $$('#lib, #vp, .ph-body, .tabs, #dnQuote, #dnText, #fnText')) {
+  for (const area of $$('#lib, #vp, .ph-body, .tabs, .dlg, #dnQuote, #dnText, #fnText')) {
     let hideTimer;
     const reveal = () => {
       area.classList.add('scroll-active');
@@ -599,7 +631,7 @@ const DB = {
 const DEF = {
   theme: 'dark', font: 'serif', size: 19, lh: 1.6, mx: 28, mode: 'paged',
   just: false, indent: true, two: true, anim: true, tap: true, keys: true,
-  wake: false, bright: 0, rate: 1, intro: true
+  wake: false, bright: 0, rate: 1, ttsVoice: '', expressive: true, intro: true
 };
 let SET = { ...DEF };
 try { Object.assign(SET, JSON.parse(localStorage.getItem('wtir.set') || '{}')); } catch (e) {}
@@ -1416,7 +1448,8 @@ async function parseAny(buf, fname = '') {
 const vp = $('vp'), flow = $('flow');
 const R = {
   book: null, id: null, rec: null, ch: 0, page: 0, pages: 1, stride: 0, cols: 1, gap: 40,
-  notes: [], idx: null, off: 0, sel: null, lastAct: Date.now(), turnT: 0, turnOff: 0, busy: false, uiT: 0
+  viewportWidth: 0, viewportHeight: 0,
+  notes: [], idx: null, off: 0, sel: null, lastAct: Date.now(), turnT: 0, turnOff: 0, busy: false
 };
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const paged = () => SET.mode === 'paged';
@@ -1436,24 +1469,33 @@ function applyLook() {
 }
 
 function metrics() {
-  const W = $('stage').clientWidth;
+  const stage = $('stage'), W = stage.clientWidth;
+  stage.style.setProperty('--reader-top', `${$('top').offsetHeight + 10}px`);
+  stage.style.setProperty('--reader-bottom', `${$('bot').offsetHeight + 10}px`);
   R.cols = (SET.two && paged() && W >= 1000) ? 2 : 1;
   const maxW = R.cols === 2 ? 1240 : (paged() ? 740 : 780);
   const side = Math.max(SET.mx, (W - maxW) / 2);
   vp.style.left = `calc(var(--sal) + ${side}px)`;
   vp.style.right = `calc(var(--sar) + ${side}px)`;
+  $('endcap').hidden = paged() || R.ch >= R.book.chapters.length - 1;
   const vw = vp.clientWidth, vh = vp.clientHeight;
+  R.viewportWidth = vw;
+  R.viewportHeight = vh;
   R.gap = R.cols === 2 ? Math.max(48, SET.mx) : 40;
   R.stride = vw + R.gap;
-  document.documentElement.style.setProperty('--ph', Math.max(120, vh - 8) + 'px');
   if (paged()) {
-    flow.style.cssText = `height:${vh}px;width:${vw}px;column-count:${R.cols};column-gap:${R.gap}px;column-fill:auto`;
+    const height = Math.max(1, vh - 8);
+    // В WebKit column-count: 1 при column-width: auto может не разбивать текст на страницы.
+    const width = Math.max(1, Math.floor((vw - R.gap * (R.cols - 1)) / R.cols));
+    flow.style.cssText = `height:${height}px;width:${vw}px;column-count:${R.cols};column-width:${width}px;column-gap:${R.gap}px;column-fill:auto`;
+    const imageHeight = Math.max(1, height - Math.ceil(SET.size * 1.4) - 2);
+    flow.style.setProperty('--ph', imageHeight + 'px');
     R.pages = Math.max(1, Math.ceil((vp.scrollWidth + R.gap) / R.stride - 0.02));
   } else {
     flow.style.cssText = '';
+    flow.style.setProperty('--ph', Math.max(120, vh - 8) + 'px');
     R.pages = Math.max(1, Math.ceil(vp.scrollHeight / Math.max(1, vp.clientHeight)));
   }
-  $('endcap').hidden = paged();
 }
 
 /* --- индекс текстовых узлов и позиции --- */
@@ -1582,12 +1624,14 @@ function getSpeed() { try { return JSON.parse(localStorage.getItem('wtir.speed')
 function cpm() { const s = getSpeed(); return s.sec > 240 ? clamp(s.chars / s.sec * 60, 400, 3000) : 1000; }
 
 /* --- показ главы --- */
-async function showChapter(ch, where = {}, dir = 0) {
+async function showChapter(ch, where = {}, dir = 0, speechRun = null) {
   const book = R.book; ch = clamp(ch, 0, book.chapters.length - 1);
+  if (TTS.run && TTS.run !== speechRun) ttsStop();
   stopTtsHighlight();
   R.ch = ch; R.idx = null; R.sel = null;
   const c = book.chapters[ch];
   flow.innerHTML = c.html;
+  for (const link of $$('a[data-go]', flow)) link.setAttribute('href', '#');
   book.releaseImages();
   flow.lang = book.meta.lang || '';
   vp.scrollLeft = 0; vp.scrollTop = 0; R.page = 0;
@@ -1649,6 +1693,9 @@ function updateInfo() {
   const left = (1 - pr) * b.total / cpm() * 60;
   $('biL').textContent = `гл. ${R.ch + 1}/${b.chapters.length} · осталось ~${fmtDur(left)}`;
   $('biR').textContent = pct + '%';
+  $('bPrevCh').disabled = R.ch === 0;
+  $('bNextCh').disabled = R.ch === b.chapters.length - 1;
+  $('seek').setAttribute('aria-valuetext', `${pct} % прочитано`);
   if (!R.seeking) $('seek').value = Math.round(pr * 1000);
   updateBm();
 }
@@ -1723,7 +1770,7 @@ function onSelChange() {
   const [a, b] = rangeOffsets(r);
   const mk = (r.startContainer.parentElement || {}).closest ? r.startContainer.parentElement.closest('mark[data-id]') : null;
   const same = mk && mk.contains(r.endContainer);
-  R.sel = { s: a, e: b, text, mark: same ? mk.dataset.id : null };
+  R.sel = { s: a, e: b, text, mark: same ? mk.dataset.id : null, book: R.book, ch: R.ch };
   const st = $('seltool');
   $('stDel').hidden = !R.sel.mark;
   const rects = r.getClientRects(); const last = rects[rects.length - 1] || r.getBoundingClientRect(), first = rects[0] || last;
@@ -1777,7 +1824,16 @@ $('stDel').onclick = async () => {
   const S = R.sel; if (!S || !S.mark) return;
   await removeNote(S.mark); getSelection().removeAllRanges(); hideSelTool(); refreshMarks(); toast('Выделение снято');
 };
-$('stSpeak').onclick = () => { const S = R.sel; if (!S) return; getSelection().removeAllRanges(); hideSelTool(); ttsStart(S.s); };
+$('stSpeak').onclick = () => {
+  const selection = getSelection(), saved = R.sel;
+  const range = selection?.rangeCount && !selection.isCollapsed ? selection.getRangeAt(0) : null;
+  const offset = range && flow.contains(range.commonAncestorContainer) ? rangeOffsets(range)[0]
+    : saved?.book === R.book && saved.ch === R.ch ? saved.s : null;
+  if (offset == null) return;
+  selection?.removeAllRanges();
+  hideSelTool();
+  ttsStart(offset);
+};
 
 /* --- диалог заметки --- */
 let dnId = null, dnColor = 0;
@@ -1786,19 +1842,22 @@ function openNoteDlg(id) {
   dnId = id; dnColor = n.color;
   $('dnQuote').textContent = n.text; $('dnQuote').style.setProperty('--cc', COLORS[n.color]);
   $('dnText').value = n.note || '';
-  $$('#dnDots .cd').forEach(b => b.classList.toggle('on', +b.dataset.c === n.color));
-  showBackdrop(true, closeNoteDlg);
-  $('dNote').classList.add('on');
-  setTimeout(() => $('dnText').focus(), 250);
+  syncNoteColors();
+  openSurface('dNote', closeNoteDlg, $('dnText'));
 }
-function closeNoteDlg() { $('dNote').classList.remove('on'); $('dnText').blur(); dnId = null; showBackdrop(false); }
-$$('#dnDots .cd').forEach(b => b.onclick = () => { dnColor = +b.dataset.c; $$('#dnDots .cd').forEach(x => x.classList.toggle('on', x === b)); $('dnQuote').style.setProperty('--cc', COLORS[dnColor]); });
+function closeNoteDlg() { dnId = null; closePanels(); }
+function syncNoteColors() { $$('#dnDots .cd').forEach(b => setPressed(b, +b.dataset.c === dnColor)); }
+$$('#dnDots .cd').forEach(b => b.onclick = () => {
+  dnColor = +b.dataset.c;
+  syncNoteColors();
+  $('dnQuote').style.setProperty('--cc', COLORS[dnColor]);
+});
 $('dnSave').onclick = async () => {
   const n = R.notes.find(x => x.id === dnId); if (!n) return closeNoteDlg();
   n.note = $('dnText').value.trim(); n.color = dnColor; n.ts = Date.now();
   await saveNote(n); closeNoteDlg(); refreshMarks(); renderNotes(); toast('Сохранено');
 };
-$('dnCancel').onclick = () => { const n = R.notes.find(x => x.id === dnId); closeNoteDlg(); };
+$('dnCancel').onclick = closeNoteDlg;
 $('dnDel').onclick = async () => { if (!dnId) return; await removeNote(dnId); closeNoteDlg(); refreshMarks(); renderNotes(); toast('Удалено'); };
 
 /* --- закладки --- */
@@ -1811,7 +1870,7 @@ function bmOnPage() {
     return paged() ? p === R.page : (p >= vp.scrollTop - 4 && p < vp.scrollTop + vp.clientHeight);
   }) || null;
 }
-function updateBm() { const on = !!bmOnPage(); $('bm').classList.toggle('on', on); $('bBm').classList.toggle('on', on); }
+function updateBm() { const on = !!bmOnPage(); $('bm').classList.toggle('on', on); setPressed($('bBm'), on); }
 async function toggleBm() {
   const ex = bmOnPage();
   if (ex) { await removeNote(ex.id); toast('Закладка снята'); }
@@ -1824,75 +1883,262 @@ async function toggleBm() {
 }
 
 /* ============ озвучка ============ */
-const TTS = { on: false, chunks: [], i: 0, ch: 0 };
+const speech = window.speechSynthesis;
+const TTS = { run: null, voices: [] };
+const voiceKey = voice => voice.voiceURI || `${voice.name} (${voice.lang})`;
+function baseLanguage(lang) {
+  const base = lang?.split(/[-_]/)[0].toLowerCase() || '';
+  return /^[a-z]{2,3}$/.test(base) ? base : '';
+}
+const naturalVoice = voice => /natural|neural|premium|enhanced/i.test(voice.name);
+
+function syncVoiceHint() {
+  const voice = TTS.voices.find(v => voiceKey(v) === SET.ttsVoice);
+  $('voiceHint').textContent = !speech ? 'Браузер не поддерживает озвучку.'
+    : voice ? (voice.localService ? 'Голос доступен на устройстве.' : 'Для этого голоса может понадобиться интернет.')
+    : TTS.voices.length ? 'Автовыбор предпочитает естественный голос на языке текста. Сетевые голоса могут требовать интернет.'
+    : 'Список голосов пока недоступен. Его предоставляет браузер.';
+}
+function refreshTtsVoices() {
+  TTS.voices = speech ? speech.getVoices() : [];
+  const select = $('sVoice');
+  const ordered = [...TTS.voices].sort((a, b) =>
+    Number(baseLanguage(b.lang) === 'ru') - Number(baseLanguage(a.lang) === 'ru') ||
+    Number(naturalVoice(b)) - Number(naturalVoice(a)) || a.name.localeCompare(b.name));
+  select.replaceChildren(new Option('Автовыбор', ''), ...ordered.map(voice =>
+    new Option(`${voice.name} · ${voice.lang}${voice.localService ? '' : ' · онлайн'}`, voiceKey(voice))));
+  select.value = ordered.some(voice => voiceKey(voice) === SET.ttsVoice) ? SET.ttsVoice : '';
+  select.disabled = !ordered.length;
+  syncVoiceHint();
+  const run = TTS.run;
+  if (run?.waiting && ttsChoice(run).voice) {
+    clearTimeout(run.timer);
+    run.waiting = false;
+    ttsNext(run);
+  }
+}
+
+function ttsLanguage(text, declared) {
+  const base = baseLanguage(declared);
+  const language = ['und', 'mul', 'zxx'].includes(base) ? '' : base;
+  const cyrillic = text.match(/\p{Script=Cyrillic}/gu)?.length || 0;
+  const letters = text.match(/\p{L}/gu)?.length || 0;
+  if (cyrillic && cyrillic * 2 >= letters) {
+    if (['uk', 'be', 'bg', 'sr', 'mk', 'kk', 'ky', 'mn'].includes(language)) return language;
+    return 'ru-RU';
+  }
+  if (language === 'ru') return 'ru-RU';
+  return language || (/[A-Za-z]/.test(text) ? 'en-US' : document.documentElement.lang || 'ru-RU');
+}
+function ttsVoiceScore(voice, lang) {
+  return (naturalVoice(voice) ? 8 : 0) + (voice.localService ? 4 : 0) +
+    (voice.lang.toLowerCase() === lang.toLowerCase() ? 2 : 0) + (voice.default ? 1 : 0);
+}
+function ttsVoiceFor(run, preferred, lang) {
+  const voices = TTS.voices.filter(voice => baseLanguage(voice.lang) === baseLanguage(lang) && !run.failedVoices.has(voiceKey(voice)));
+  if (preferred && voices.includes(preferred)) return preferred;
+  return voices.sort((a, b) => ttsVoiceScore(b, lang) - ttsVoiceScore(a, lang))[0];
+}
+function ttsChoice(run) {
+  const preferred = TTS.voices.find(voice => voiceKey(voice) === SET.ttsVoice);
+  const lang = preferred?.lang || run.lang;
+  return { preferred, lang, voice: ttsVoiceFor(run, preferred, lang) };
+}
+
 function stopTtsHighlight() { if (R.book && flow.querySelector('mark.tts')) unwrapMarks('mark.tts'); }
-function ttsStop() {
-  TTS.on = false; try { speechSynthesis.cancel(); } catch (e) {}
-  stopTtsHighlight();
-  $('bTts').innerHTML = ic('spk'); $('bTts').classList.remove('on');
+function ttsStop(message = '') {
+  const run = TTS.run;
+  TTS.run = null;
+  if (run) {
+    clearTimeout(run.timer);
+    try { speech.cancel(); } catch (e) { console.warn(e); }
+    stopTtsHighlight();
+  }
+  $('bTts').innerHTML = ic('spk'); setPressed($('bTts'), false);
+  $('bTts').setAttribute('aria-label', 'Читать вслух');
+  if (message) toast(message, 5000);
 }
 function ttsStart(fromOff) {
-  if (!('speechSynthesis' in window)) { toast('Озвучка не поддерживается в этом браузере'); return; }
-  if (TTS.on) { ttsStop(); return; }
-  if (fromOff == null) fromOff = R.off;
-  TTS.on = true; TTS.ch = R.ch;
-  $('bTts').innerHTML = ic('pause'); $('bTts').classList.add('on');
-  ttsBuild(fromOff); ttsNext();
-  toast('Озвучка включена · нажми ещё раз, чтобы остановить');
-}
-function ttsBuild(from) {
-  const T = buildIdx().nodes.map(n => n.data).join('');
-  const chunks = []; const re = /[^.!?…\n]+[.!?…]*["»”)]*\s*/g; let m;
-  re.lastIndex = from;
-  while ((m = re.exec(T))) {
-    let s = m.index, str = m[0];
-    while (str.length > 260) { const cut = str.lastIndexOf(' ', 240); const k = cut > 60 ? cut : 240; chunks.push({ s, e: s + k, t: str.slice(0, k) }); str = str.slice(k); s += k; }
-    if (str.trim()) chunks.push({ s, e: s + str.length, t: str });
+  if (!R.book) return;
+  if (!speech || !window.SpeechSynthesisUtterance) { toast('Браузер не поддерживает озвучку'); return; }
+  if (TTS.run && fromOff == null) { ttsStop(); return; }
+  if (TTS.run) ttsStop();
+  const run = { book: R.book, ch: R.ch, i: 0, failedVoices: new Set(), waiting: false, timer: null, utterance: null };
+  TTS.run = run;
+  ttsBuild(run, fromOff ?? curOffset());
+  $('bTts').innerHTML = ic('pause'); setPressed($('bTts'), true);
+  $('bTts').setAttribute('aria-label', 'Остановить озвучку');
+  refreshTtsVoices();
+  if (ttsChoice(run).voice) ttsNext(run);
+  else {
+    run.waiting = true;
+    run.timer = setTimeout(() => {
+      if (TTS.run !== run) return;
+      run.waiting = false;
+      refreshTtsVoices();
+      ttsNext(run);
+    }, 750);
   }
-  TTS.chunks = chunks; TTS.i = 0;
 }
-function ttsNext() {
-  if (!TTS.on) return;
-  if (TTS.ch !== R.ch) { TTS.ch = R.ch; ttsBuild(0); }
-  const c = TTS.chunks[TTS.i];
-  if (!c) {
-    if (R.ch < R.book.chapters.length - 1) { showChapter(R.ch + 1, { page: 0 }, +1).then(() => { TTS.ch = R.ch; ttsBuild(0); ttsNext(); }); }
-    else ttsStop();
+function ttsBuild(run, from) {
+  const text = buildIdx().nodes.map(node => node.data).join('');
+  const start = clamp(from, 0, text.length);
+  run.lang = ttsLanguage(text.slice(start, start + 1800) || text.slice(0, 1800), run.book.meta.lang);
+  const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(run.lang, { granularity: 'sentence' }) : null;
+  const chunks = [];
+  const limit = 220;
+  const add = (a, b) => {
+    const raw = text.slice(a, b), spoken = raw.trim();
+    if (spoken) chunks.push({ s: a + raw.length - raw.trimStart().length, e: a + raw.trimEnd().length, text: spoken.replace(/\s+/g, ' '), paragraph: false });
+  };
+  const ends = [...previewBreaks(flow)].filter(offset => offset > start && offset < text.length);
+  ends.push(text.length);
+  let blockStart = start;
+  for (const blockEnd of ends) {
+    const before = chunks.length;
+    const block = text.slice(blockStart, blockEnd);
+    const sentences = segmenter ? segmenter.segment(block) : [...block.matchAll(/[^.!?…]*[.!?…]+[»”")]*\s*|[^.!?…]+$/g)].map(m => ({ index: m.index, segment: m[0] }));
+    let a = blockStart, last = a;
+    for (const sentence of sentences) {
+      const end = blockStart + sentence.index + sentence.segment.length;
+      if (end - a > limit && last > a) { add(a, last); a = last; }
+      while (end - a > limit) {
+        const prefix = text.slice(a, a + limit);
+        const punctuation = [...prefix.matchAll(/[,;:—–](?=\s)/g)].pop()?.index ?? -1;
+        const space = prefix.search(/\s\S*$/);
+        let cut = punctuation > limit / 2 ? punctuation + 1 : space > 0 ? space : limit;
+        if (/[\uD800-\uDBFF]/.test(prefix[cut - 1])) cut--;
+        add(a, a + cut);
+        a += cut;
+      }
+      last = end;
+    }
+    add(a, blockEnd);
+    if (chunks.length > before) chunks[chunks.length - 1].paragraph = true;
+    blockStart = blockEnd;
+  }
+  run.chunks = chunks;
+  run.i = 0;
+}
+function highlightSpokenText(chunk) {
+  stopTtsHighlight();
+  wrapRange(chunk.s, chunk.e, 'tts', 'tts');
+  const position = posForOffset(chunk.s);
+  if (paged()) {
+    if (position !== R.page && position >= 0 && position < R.pages) setPage(position);
+  } else if (position < vp.scrollTop || position >= vp.scrollTop + vp.clientHeight - 32) {
+    vp.scrollTop = Math.max(0, position - 24);
+  }
+}
+function ttsNext(run) {
+  if (TTS.run !== run || R.book !== run.book || R.ch !== run.ch) return;
+  const chunk = run.chunks[run.i];
+  if (!chunk) {
+    if (run.ch >= run.book.chapters.length - 1) { ttsStop(); return; }
+    run.ch++;
+    showChapter(run.ch, { page: 0 }, 1, run).then(() => {
+      if (TTS.run !== run || R.ch !== run.ch) return;
+      ttsBuild(run, 0);
+      ttsNext(run);
+    }).catch(() => { if (TTS.run === run) ttsStop('Не удалось открыть следующую главу для озвучки.'); });
     return;
   }
-  stopTtsHighlight();
-  const s = c.s + (c.t.length - c.t.trimStart().length), e = c.e - (c.t.length - c.t.trimEnd().length);
-  if (e > s) {
-    wrapRange(s, e, 'tts', 'tts');
-    const mk = flow.querySelector('mark.tts');
-    if (mk) {
-      const p = posOfRect(mk.getClientRects()[0] || mk.getBoundingClientRect());
-      if (paged()) { if (p !== R.page && p >= 0 && p < R.pages) setPage(p, +1); }
-      else mk.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  const { preferred, lang, voice } = ttsChoice(run);
+  const voiceError = baseLanguage(lang) === 'ru'
+    ? 'Русский голос недоступен. Добавь русский голос в системе или выбери его в настройках WTIR.'
+    : `Голос для языка ${lang} недоступен. Выбери доступный голос в настройках WTIR.`;
+  if (TTS.voices.length && !voice) { ttsStop(voiceError); return; }
+  const utterance = new SpeechSynthesisUtterance(chunk.text);
+  utterance.lang = voice?.lang || lang;
+  if (voice) utterance.voice = voice;
+  const dialogue = /^[—–«]/.test(chunk.text);
+  utterance.rate = SET.rate * (SET.expressive && chunk.text.length > 145 && !dialogue ? 0.96 : 1);
+  utterance.pitch = SET.expressive && /[?!][»”")]*$/.test(chunk.text) ? 1.04 : 1;
+  run.utterance = utterance;
+  const current = () => TTS.run === run && run.utterance === utterance;
+  utterance.onstart = () => {
+    if (!current()) return;
+    clearTimeout(run.timer);
+    highlightSpokenText(chunk);
+    const words = chunk.text.split(/\s+/).length;
+    const budget = Math.max(14000, (words * 950 + 7000) / utterance.rate);
+    run.timer = setTimeout(() => {
+      if (current()) ttsStop('Озвучка перестала отвечать. Попробуй другой голос в настройках WTIR.');
+    }, budget);
+  };
+  utterance.onend = () => {
+    if (!current()) return;
+    clearTimeout(run.timer);
+    run.utterance = null;
+    run.i++;
+    const gap = SET.expressive && chunk.paragraph ? 160 : 0;
+    run.timer = setTimeout(() => ttsNext(run), gap);
+  };
+  utterance.onerror = event => {
+    if (!current()) return;
+    clearTimeout(run.timer);
+    run.utterance = null;
+    if (event.error === 'canceled' || event.error === 'interrupted') { ttsStop(); return; }
+    if (voice && !event.charIndex && ['network', 'voice-unavailable', 'synthesis-unavailable', 'synthesis-failed'].includes(event.error)) {
+      run.failedVoices.add(voiceKey(voice));
+      if (ttsVoiceFor(run, preferred, lang)) { ttsNext(run); return; }
     }
-  }
-  const u = new SpeechSynthesisUtterance(c.t.trim());
-  const lang = R.book.meta.lang || 'ru'; u.lang = lang; u.rate = SET.rate;
-  try { const v = speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith(lang)); if (v) u.voice = v; } catch (e) {}
-  u.onend = () => { TTS.i++; ttsNext(); };
-  u.onerror = ev => { if (ev.error === 'interrupted' || ev.error === 'canceled') return; TTS.i++; ttsNext(); };
-  speechSynthesis.speak(u);
+    const unavailable = ['language-unavailable', 'voice-unavailable', 'synthesis-unavailable'].includes(event.error) ||
+      (!voice && event.error === 'synthesis-failed');
+    const message = event.error === 'not-allowed' ? 'Браузер не разрешил озвучку. Нажми «Читать вслух» ещё раз.'
+      : unavailable ? voiceError : 'Браузер прервал озвучку. Попробуй другой голос в настройках WTIR.';
+    ttsStop(message);
+  };
+  run.timer = setTimeout(() => {
+    if (current()) ttsStop('Голос не ответил. Выбери другой голос в настройках WTIR.');
+  }, 10000);
+  try {
+    if (speech.paused) speech.resume();
+    speech.speak(utterance);
+  } catch (e) { ttsStop('Не удалось запустить озвучку в браузере.'); }
 }
 /* ============ панели ============ */
-let backdropCb = null;
-function showBackdrop(on, cb) { $('backdrop').classList.toggle('on', on); backdropCb = on ? cb : null; }
+const surfaces = $$('.panel,.dlg');
+const surfaceBackground = ['lib', 'reader', 'fab', 'seltool'].map($);
+let activeSurface = null, surfaceTrigger = null, dismissSurface = null;
+for (const surface of surfaces) {
+  const title = surface.querySelector('h3,.label');
+  title.id ||= surface.id + 'Title';
+  surface.setAttribute('role', 'dialog');
+  surface.setAttribute('aria-modal', 'true');
+  surface.setAttribute('aria-labelledby', title.id);
+  surface.inert = true;
+}
+function openSurface(id, dismiss = closePanels, initialFocus = null) {
+  if (!activeSurface) surfaceTrigger = document.activeElement;
+  activeSurface = $(id);
+  for (const surface of surfaces) {
+    const active = surface === activeSurface;
+    surface.classList.toggle('on', active);
+    surface.inert = !active;
+  }
+  for (const element of surfaceBackground) element.inert = true;
+  dismissSurface = dismiss;
+  $('backdrop').classList.add('on');
+  (initialFocus || activeSurface.querySelector('[data-close],button'))?.focus({ preventScroll: true });
+}
 function closePanels() {
-  $$('.panel.on').forEach(p => p.classList.remove('on'));
-  if ($('dFn').classList.contains('on')) $('dFn').classList.remove('on');
-  showBackdrop(false);
+  if (!activeSurface) return;
+  activeSurface.inert = true;
+  activeSurface.classList.remove('on');
+  for (const element of surfaceBackground) element.inert = false;
+  $('backdrop').classList.remove('on');
+  const target = surfaceTrigger && surfaceTrigger !== document.body && surfaceTrigger.getClientRects().length && !surfaceTrigger.closest('[inert]')
+    ? surfaceTrigger : R.book ? vp : $('btnMenu');
+  activeSurface = surfaceTrigger = dismissSurface = null;
+  target.focus({ preventScroll: true });
 }
-function openPanel(id) {
-  $$('.panel.on').forEach(p => p.classList.remove('on'));
-  $(id).classList.add('on');
-  showBackdrop(true, closePanels);
-}
-$('backdrop').onclick = () => { const cb = backdropCb; if (cb) cb(); else closePanels(); };
-$$('[data-close]').forEach(b => b.onclick = closePanels);
+function openPanel(id, initialFocus = null) { openSurface(id, closePanels, initialFocus); }
+$('backdrop').onclick = () => dismissSurface?.();
+$$('[data-close]').forEach(b => {
+  b.setAttribute('aria-label', 'Закрыть');
+  b.onclick = closePanels;
+});
 const bottomPanels = matchMedia('(max-width: 799px)');
 $$('.panel .ph-head').forEach(header => {
   const panel = header.closest('.panel');
@@ -1934,27 +2180,57 @@ function renderToc() {
 function updateTocCur() {
   if (!R.book) return;
   let cur = -1; R.book.toc.forEach((e, i) => { if (e.ch <= R.ch) cur = i; });
-  $$('#tocList .li').forEach((el, i) => el.classList.toggle('cur', i === cur));
+  $$('#tocList .li').forEach((el, i) => {
+    el.classList.toggle('cur', i === cur);
+    if (i === cur) el.setAttribute('aria-current', 'location');
+    else el.removeAttribute('aria-current');
+  });
 }
-$('bToc').onclick = () => { openPanel('pToc'); const c = $('tocList').querySelector('.cur'); if (c) setTimeout(() => c.scrollIntoView({ block: 'center' }), 350); };
+$('bToc').onclick = () => {
+  const list = $('tocList'), current = list.querySelector('.cur');
+  openPanel('pToc', current);
+  if (current) list.scrollTop += current.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientHeight / 2;
+};
 
 /* --- поиск по книге --- */
 let searchTok = 0;
+function previewBreaks(chapter) {
+  const breaks = new Set(), walker = document.createTreeWalker(chapter, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+  let node, offset = 0;
+  while ((node = walker.nextNode())) {
+    if (node.nodeType === Node.TEXT_NODE) offset += node.length;
+    else if (node.matches('p,h1,h2,h3,h4,h5,h6,div,section,li,blockquote,br,tr')) breaks.add(offset);
+  }
+  return breaks;
+}
+function previewText(text, breaks, start, end) {
+  let snippet = '';
+  for (let i = start; i < Math.min(end, text.length); i++) {
+    if (i > 0 && breaks.has(i) && /\S/.test(text[i - 1]) && /\S/.test(text[i])) snippet += ' ';
+    snippet += text[i];
+  }
+  return snippet;
+}
 async function doSearch(q) {
-  const out = $('sRes'); q = q.trim();
+  const out = $('sRes'), status = $('searchStatus'); q = q.trim();
   const tok = ++searchTok, book = R.book;
   if (!book) return;
-  if (q.length < 2) { out.innerHTML = '<div class="hint">Введи хотя бы 2 символа. Поиск идёт по всей книге и не зависит от регистра.</div>'; return; }
+  out.replaceChildren();
+  if (q.length < 2) { status.textContent = 'Введи хотя бы два символа для поиска по книге.'; return; }
   const ql = q.toLowerCase(), hits = [];
   let deadline = performance.now() + 12;
-  out.innerHTML = '<div class="hint">Ищу…</div>';
+  status.textContent = 'Ищу…';
   for (let i = 0; i < book.chapters.length && hits.length < 200; i++) {
-    const text = plainOf(book.chapters[i].html), tl = text.toLowerCase();
-    let p = 0;
+    const chapter = document.createElement('div');
+    chapter.innerHTML = book.chapters[i].html;
+    const text = chapter.textContent, tl = text.toLowerCase();
+    let p = 0, breaks;
     while ((p = tl.indexOf(ql, p)) >= 0 && hits.length < 200) {
-      const a = Math.max(0, p - 42), b = Math.min(text.length, p + q.length + 70);
-      hits.push({ ch: i, s: p, e: p + q.length, pre: text.slice(a, p), mid: text.slice(p, p + q.length), post: text.slice(p + q.length, b) });
-      p += q.length;
+      breaks ||= previewBreaks(chapter);
+      const end = p + q.length;
+      hits.push({ ch: i, s: p, e: end, pre: previewText(text, breaks, Math.max(0, p - 42), p),
+        mid: previewText(text, breaks, p, end), post: previewText(text, breaks, end, Math.min(text.length, end + 70)) });
+      p = end;
     }
     if (performance.now() >= deadline) {
       await sleep(0);
@@ -1963,8 +2239,9 @@ async function doSearch(q) {
     }
   }
   if (tok !== searchTok) return;
-  if (!hits.length) { out.innerHTML = '<div class="hint">Ничего не найдено</div>'; return; }
-  out.innerHTML = `<div class="hint">Найдено: ${hits.length}${hits.length >= 200 ? '+' : ''}</div>` + hits.map((h, i) =>
+  if (!hits.length) { status.textContent = 'Совпадений нет.'; return; }
+  status.textContent = hits.length === 200 ? 'Первые 200 совпадений' : `Совпадений найдено — ${hits.length}`;
+  out.innerHTML = hits.map((h, i) =>
     `<button class="li" data-i="${i}"><small>гл. ${h.ch + 1}</small><span class="sn">…${esc(h.pre)}<b>${esc(h.mid)}</b>${esc(h.post)}…</span></button>`).join('');
   $$('#sRes .li').forEach(el => el.onclick = async () => {
     const h = hits[+el.dataset.i]; closePanels();
@@ -1973,9 +2250,24 @@ async function doSearch(q) {
   });
 }
 const runSearch = debounce(() => doSearch($('sq').value), 250);
-$('sq').addEventListener('input', () => { searchTok++; runSearch(); });
+$('sq').addEventListener('input', () => {
+  searchTok++;
+  $('sqClear').hidden = !$('sq').value;
+  $('sRes').replaceChildren();
+  $('searchStatus').textContent = $('sq').value.trim().length >= 2 ? 'Ищу…' : 'Введи хотя бы два символа для поиска по книге.';
+  runSearch();
+});
+$('sqClear').onclick = () => {
+  $('sq').value = '';
+  $('sq').focus();
+  $('sqClear').hidden = true;
+  doSearch('');
+};
 $('sq').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
-$('bSearch').onclick = () => { openPanel('pSearch'); setTimeout(() => $('sq').focus(), 400); };
+$('bSearch').onclick = () => {
+  if (!$('sq').value) doSearch('');
+  openPanel('pSearch', matchMedia('(pointer:coarse)').matches ? null : $('sq'));
+};
 
 /* --- заметки --- */
 let nFilter = 'all', notePage = 0;
@@ -1995,20 +2287,21 @@ function renderNotes() {
   const el = $('nList');
   if (!list.length) { el.innerHTML = '<div class="hint">Пока пусто.<br>Выдели текст — появится панель: цвет, заметка, копирование, озвучка. Закладка — значок флажка сверху.</div>'; }
   else el.innerHTML = page.map(n => `<div class="nt" data-id="${esc(n.id)}">
-    <blockquote style="--cc:${n.type === 'bm' ? 'var(--fg)' : COLORS[n.color]}">${n.type === 'bm' ? '⚑ ' : ''}${esc(n.text)}</blockquote>
+    <button class="note-jump" style="--cc:${n.type === 'bm' ? 'var(--fg)' : COLORS[n.color]}">${n.type === 'bm' ? '⚑ ' : ''}${esc(n.text)}</button>
     ${n.note ? `<div class="nn">${esc(n.note)}</div>` : ''}
-    <div class="mt"><span>гл. ${n.ch + 1} · ${fmtDate(n.ts)}</span><div>
+    <div class="mt"><span>гл. ${Number(n.ch) + 1} · ${fmtDate(n.ts)}</span><div>
       ${n.type === 'hl' ? `<button data-a="edit" aria-label="Изменить">${ic('note')}</button>` : ''}<button data-a="del" aria-label="Удалить">${ic('trash')}</button></div></div></div>`).join('');
   $$('#nList .nt').forEach(el => {
     const id = el.dataset.id;
-    el.querySelector('blockquote').onclick = async () => {
+    el.querySelector('.note-jump').onclick = async () => {
       const n = R.notes.find(x => x.id === id); closePanels();
       await showChapter(n.ch, { off: n.s });
     };
-    const ed = el.querySelector('[data-a=edit]'); if (ed) ed.onclick = () => { closePanels(); setTimeout(() => openNoteDlg(id), 200); };
+    const ed = el.querySelector('[data-a=edit]'); if (ed) ed.onclick = () => openNoteDlg(id);
     el.querySelector('[data-a=del]').onclick = async () => { await removeNote(id); if (R.book) { refreshMarks(); renderNotes(); } };
   });
-  $$('#nTabs button').forEach(b => b.classList.toggle('on', b.dataset.f === nFilter));
+  $$('#nTabs button').forEach(b => setPressed(b, b.dataset.f === nFilter));
+  $('nExpMd').disabled = $('nCopy').disabled = !R.notes.length;
 }
 function changeNotePage(page) {
   notePage = page;
@@ -2039,15 +2332,16 @@ $('nCopy').onclick = async () => {
 
 /* --- настройки --- */
 function syncSettingsUi() {
-  $$('#sTheme button').forEach(b => b.classList.toggle('on', b.dataset.v === SET.theme));
-  $$('#sFont button').forEach(b => b.classList.toggle('on', b.dataset.v === SET.font));
-  $$('#sMode button').forEach(b => b.classList.toggle('on', b.dataset.v === SET.mode));
+  $$('#sTheme button').forEach(b => setPressed(b, b.dataset.v === SET.theme));
+  $$('#sFont button').forEach(b => setPressed(b, b.dataset.v === SET.font));
+  $$('#sMode button').forEach(b => setPressed(b, b.dataset.v === SET.mode));
   $('sSize').value = SET.size; $('vSize').textContent = SET.size + ' px';
   $('sLh').value = SET.lh; $('vLh').textContent = (+SET.lh).toFixed(2);
   $('sMx').value = SET.mx; $('vMx').textContent = SET.mx;
   $('sBr').value = SET.bright; $('vBr').textContent = SET.bright ? '−' + SET.bright + '%' : 'нет';
   $('sRate').value = SET.rate; $('vRate').textContent = (+SET.rate).toFixed(1) + '×';
-  [['sJust','just'],['sIndent','indent'],['sTwo','two'],['sAnim','anim'],['sTap','tap'],['sVol','keys'],['sWake','wake'],['mIntro','intro']].forEach(([id, k]) => $(id).classList.toggle('on', !!SET[k]));
+  setPressed($('sExpressive'), !!SET.expressive);
+  [['sJust','just'],['sIndent','indent'],['sTwo','two'],['sAnim','anim'],['sTap','tap'],['sVol','keys'],['sWake','wake'],['mIntro','intro']].forEach(([id, k]) => setPressed($(id), !!SET[k]));
 }
 function changeSet(k, v, relayoutNeeded = true) {
   SET[k] = v; saveSet(); applyLook(); syncSettingsUi();
@@ -2056,12 +2350,20 @@ function changeSet(k, v, relayoutNeeded = true) {
     else relayout();
   }
 }
-$$('#sTheme button').forEach(b => b.onclick = () => changeSet('theme', b.dataset.v, false));
+$$('#sTheme button').forEach(b => {
+  b.setAttribute('aria-label', THEME_NAMES[b.dataset.v]);
+  b.onclick = () => changeSet('theme', b.dataset.v, false);
+});
 $$('#sFont button').forEach(b => b.onclick = () => changeSet('font', b.dataset.v));
 $$('#sMode button').forEach(b => b.onclick = () => changeSet('mode', b.dataset.v));
 [['sSize','size',1],['sLh','lh',0],['sMx','mx',1]].forEach(([id, k]) => $(id).addEventListener('input', e => changeSet(k, parseFloat(e.target.value))));
 $('sBr').addEventListener('input', e => changeSet('bright', +e.target.value, false));
 $('sRate').addEventListener('input', e => changeSet('rate', +e.target.value, false));
+$('sVoice').addEventListener('change', e => {
+  changeSet('ttsVoice', e.target.value, false);
+  syncVoiceHint();
+});
+$('sExpressive').onclick = () => changeSet('expressive', !SET.expressive, false);
 [['sJust','just'],['sIndent','indent'],['sTwo','two'],['sAnim','anim'],['sTap','tap'],['sVol','keys']].forEach(([id, k]) => $(id).onclick = () => changeSet(k, !SET[k]));
 $('sWake').onclick = () => { changeSet('wake', !SET.wake, false); wakeSync(); };
 $('bSet').onclick = () => { syncSettingsUi(); openPanel('pSet'); };
@@ -2076,13 +2378,20 @@ async function wakeSync() {
 
 /* --- сноски и ссылки --- */
 let fnTarget = null;
+flow.addEventListener('focusin', e => {
+  if (!R.book || !paged() || !e.target.matches('a[href]')) return;
+  const rect = e.target.getClientRects()[0];
+  if (!rect) return;
+  const page = posOfRect(rect);
+  if (page !== R.page) setPage(page);
+});
 flow.addEventListener('click', e => {
   const a = e.target.closest('a');
   if (!a) return;
   const go = a.dataset.go;
   if (!go) return; // внешняя ссылка — открывается сама
   e.preventDefault(); e.stopPropagation();
-  const t = R.book.resolveGo(go.startsWith('#') ? go : go);
+  const t = R.book.resolveGo(go);
   if (!t) return toast('Ссылка не найдена');
   // короткая цель в другом месте → всплывающая сноска
   const holder = document.createElement('div'); holder.innerHTML = R.book.chapters[t.ch].html;
@@ -2090,15 +2399,45 @@ flow.addEventListener('click', e => {
   let text = el ? el.textContent.trim() : '';
   if (el && /^(SECTION|DIV)$/.test(el.tagName) === false && el.nextElementSibling && text.length < 6 && /^P$/.test(el.nextElementSibling.tagName)) text = el.nextElementSibling.textContent.trim();
   const isNote = t.ch !== R.ch && text.length > 0 && text.length < 900;
-  if (isNote) { fnTarget = t; $('fnText').textContent = text; $('dFn').classList.add('on'); showBackdrop(true, () => { $('dFn').classList.remove('on'); showBackdrop(false); }); }
-  else showChapter(t.ch, t.frag ? { frag: t.frag } : { page: 0 });
+  if (isNote) {
+    fnTarget = t;
+    $('fnText').textContent = text;
+    $('fnText').scrollTop = 0;
+    openSurface('dFn', closePanels, $('fnClose'));
+  } else followBookLink(t);
 });
-$('fnClose').onclick = () => { $('dFn').classList.remove('on'); showBackdrop(false); };
-$('fnGo').onclick = () => { $('dFn').classList.remove('on'); showBackdrop(false); if (fnTarget) { R.back = { ch: R.ch, off: R.off }; showChapter(fnTarget.ch, fnTarget.frag ? { frag: fnTarget.frag } : { page: 0 }); toast('Вернуться: кнопка «назад» в меню чтения', 2800); } };
+$('fnClose').onclick = closePanels;
+$('fnGo').onclick = () => { closePanels(); if (fnTarget) followBookLink(fnTarget); };
+function followBookLink(target) {
+  R.back ||= { ch: R.ch, off: R.off };
+  $('bReturn').hidden = false;
+  setUi(true, false);
+  showChapter(target.ch, target.frag ? { frag: target.frag } : { page: 0 });
+}
+$('bReturn').onclick = () => {
+  const origin = R.back;
+  if (!origin) return;
+  R.back = null;
+  $('bReturn').hidden = true;
+  showChapter(origin.ch, { off: origin.off });
+  vp.focus({ preventScroll: true });
+};
 
 /* ============ управление: тапы, свайпы, клавиши ============ */
-function setUi(on) { document.body.classList.toggle('ui-off', !on); R.uiOn = on; }
+function setUi(on, reflow = true) {
+  const changed = R.uiOn !== on;
+  const controls = [$('top'), $('bot')];
+  const moveFocus = !on && controls.some(bar => bar.contains(document.activeElement));
+  document.body.classList.toggle('ui-off', !on);
+  R.uiOn = on;
+  for (const bar of controls) bar.inert = !on;
+  $('bShowControls').hidden = on;
+  if (moveFocus) $('bShowControls').focus({ preventScroll: true });
+  if (changed && reflow && R.book) relayout();
+}
 function toggleUi() { setUi(document.body.classList.contains('ui-off')); }
+$('bHideControls').onclick = () => setUi(false);
+$('bShowControls').onclick = () => { setUi(true); vp.focus({ preventScroll: true }); };
 function tapZone(x) {
   const w = vp.getBoundingClientRect(); const rel = (x - w.left) / w.width;
   if (!paged() || !SET.tap) { toggleUi(); return; }
@@ -2214,11 +2553,31 @@ vp.addEventListener('scroll', debounce(() => { if (!paged() && R.book) { afterMo
 $('endcap').onclick = e => { e.stopPropagation(); if (R.ch < R.book.chapters.length - 1) showChapter(R.ch + 1, { page: 0 }, +1); else toast('Конец книги'); };
 
 document.addEventListener('keydown', e => {
-  if (!$('reader').classList.contains('on')) return;
-  if (e.target.matches('input,textarea,select')) { if (e.key === 'Escape') e.target.blur(); return; }
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.defaultPrevented) return;
   const k = e.key;
-  if (k === 'Escape') { if ($$('.panel.on,.dlg.on').length) { closePanels(); closeNoteDlg(); } else if (!document.body.classList.contains('ui-off')) setUi(false); else closeBook(); return; }
+  if (activeSurface) {
+    if (k === 'Escape') {
+      e.preventDefault();
+      dismissSurface?.();
+    } else if (k === 'Tab') {
+      const items = $$('button:enabled,input:enabled,textarea:enabled,select:enabled,a[href]', activeSurface)
+        .filter(el => el.tabIndex >= 0 && el.getClientRects().length);
+      const first = items[0], last = items[items.length - 1];
+      if (first && (!activeSurface.contains(document.activeElement) ||
+          document.activeElement === (e.shiftKey ? first : last))) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    }
+    return;
+  }
+  if (!R.book || !$('reader').classList.contains('on') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (k === 'Escape') {
+    e.preventDefault();
+    if (R.uiOn) setUi(false); else closeBook();
+    return;
+  }
+  if (e.target.matches('input,textarea,select,[contenteditable]') || (k === ' ' && e.target.closest('button,a[href]'))) return;
   if (!SET.keys) return;
   if (k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown' || (k === ' ' && !e.shiftKey)) { e.preventDefault(); next(); }
   else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp' || (k === ' ' && e.shiftKey)) { e.preventDefault(); prev(); }
@@ -2279,6 +2638,8 @@ function renderLibPage() {
   const list = libResults.slice(start, start + LIB_PAGE_SIZE);
   const visible = new Set(list.map(book => book.id));
   $('libLabel').textContent = LIB.size ? `библиотека · ${LIB.size}` : 'библиотека';
+  $('libTools').hidden = !LIB.size;
+  $('libClear').hidden = !$('libQ').value;
   $('empty').hidden = LIB.size > 0;
   $('fab').hidden = !LIB.size || !$('lib').classList.contains('on');
   $('libNoResults').hidden = !LIB.size || count > 0;
@@ -2292,10 +2653,10 @@ function renderLibPage() {
       <button class="cover" data-open style="${u ? `background-image:url('${u}')` : ''}" aria-label="${esc(b.title)}">
         ${u ? '' : `<div class="ph"><b>${esc((b.title || '?').trim().slice(0, 1).toUpperCase())}</b><span>${esc(b.title)}</span></div>`}
       </button>
-      <button class="more" data-more aria-label="Действия">${ic('more')}</button>
+      <button class="more" data-more aria-label="Действия для книги «${esc(b.title)}»">${ic('more')}</button>
       <div class="t">${esc(b.title)}</div><div class="a">${esc(b.author || '—')}</div>
       <div class="prog"><i style="width:${pct}%"></i></div>
-      <div class="pc">${b.pct ? pct + '%' : 'новая'} · ${b.fmt.toUpperCase()}</div></div>`;
+      <div class="pc">${b.pct ? pct + '%' : 'новая'} · ${esc(b.fmt.toUpperCase())}</div></div>`;
   }).join('');
   for (const [id, url] of coverUrls) {
     if (visible.has(id)) continue;
@@ -2325,7 +2686,16 @@ function renderLibPage() {
   }).catch(console.warn);
 }
 function resetLibPage() { libPage = 0; $('lib').scrollTop = 0; renderLib(); }
-$('libQ').addEventListener('input', debounce(resetLibPage, 160));
+const runLibSearch = debounce(resetLibPage, 160);
+$('libQ').addEventListener('input', () => {
+  $('libClear').hidden = !$('libQ').value;
+  runLibSearch();
+});
+$('libClear').onclick = () => {
+  $('libQ').value = '';
+  $('libQ').focus();
+  resetLibPage();
+};
 $('libSort').addEventListener('change', () => {
   try { localStorage.setItem('wtir.sort', $('libSort').value); } catch (e) {}
   resetLibPage();
@@ -2433,6 +2803,8 @@ addEventListener('drop', e => { e.preventDefault(); dragN = 0; $('drop').classLi
 /* ============ открыть / закрыть книгу ============ */
 function showView(id) { $$('.view').forEach(v => v.classList.toggle('on', v.id === id)); $('fab').hidden = id !== 'lib' || !LIB.size; }
 async function openBook(id, parsed = null) {
+  if (R.book || R.busy) return;
+  R.busy = true;
   try {
     loading(true, 'Открываю…');
     const [rec, file, notes] = await Promise.all([
@@ -2443,6 +2815,8 @@ async function openBook(id, parsed = null) {
     ttsStop();
     R.book = book; R.rec = rec; R.id = id; R.notes = notes; R.back = null;
     notePage = 0;
+    $('bReturn').hidden = true;
+    setUi(true, false);
     document.body.classList.add('nointro');
     showView('reader'); applyLook(); syncSettingsUi();
     $('tTitle').textContent = book.meta.title; $('tAuthor').textContent = book.meta.author || '';
@@ -2451,16 +2825,20 @@ async function openBook(id, parsed = null) {
     const p = rec.pos || { ch: 0, off: 0 };
     await showChapter(clamp(p.ch, 0, book.chapters.length - 1), rec.pos ? { off: p.off } : { page: 0 });
     loading(false);
-    setUi(true); clearTimeout(R.uiT); R.uiT = setTimeout(() => setUi(false), 2200);
+    vp.focus({ preventScroll: true });
     R.lastAct = Date.now(); wakeSync();
     try { history.pushState({ reader: 1 }, ''); } catch (e) {}
   } catch (e) {
+    R.book?.releaseImages();
+    R.book = null; R.rec = null; R.id = null; R.notes = []; R.idx = null; flow.replaceChildren();
     console.error(e); loading(false); showView('lib');
     alert('Не удалось открыть книгу:\n' + (e.message || e));
-  }
+  } finally { R.busy = false; }
 }
 async function closeBook(fromPop) {
-  if (!R.book) return;
+  if (!R.book || R.busy) return;
+  R.busy = true;
+  const bookId = R.id;
   clearSwipe(Boolean(swipe));
   turnAnimation?.cancel();
   ttsStop(); closePanels(); closeNoteDlg();
@@ -2468,9 +2846,14 @@ async function closeBook(fromPop) {
   R.book.releaseImages();
   R.book = null; R.rec = null; R.id = null; R.notes = []; R.idx = null; flow.innerHTML = '';
   $('tocList').replaceChildren(); $('nList').replaceChildren(); $('sRes').replaceChildren(); $('sq').value = '';
+  $('sqClear').hidden = true;
+  $('searchStatus').textContent = '';
   showView('lib'); wakeSync();
-  document.body.classList.remove('ui-off');
+  setUi(true, false);
   renderLib();
+  const opener = $('grid').querySelector(`[data-id="${CSS.escape(bookId)}"] [data-open]`) || $('libQ');
+  opener.focus({ preventScroll: true });
+  R.busy = false;
   if (!fromPop) { try { if (history.state && history.state.reader) history.back(); } catch (e) {} }
 }
 addEventListener('popstate', () => { if (R.book) closeBook(true); });
@@ -2482,13 +2865,25 @@ addEventListener('resize', () => {
   if (swipe) clearSwipe(true);
   resizeReader();
 });
+new ResizeObserver(() => {
+  if (!R.book || (vp.clientWidth === R.viewportWidth && vp.clientHeight === R.viewportHeight)) return;
+  if (swipe) clearSwipe(true);
+  resizeReader();
+}).observe(vp);
 if (window.visualViewport) {
   const syncZoom = () => {
     const zoomed = visualViewport.scale > 1.01;
     if (zoomed && swipe) clearSwipe(true);
     vp.classList.toggle('zoomed', zoomed);
+    if (!zoomed) {
+      const { style, clientHeight } = document.documentElement;
+      style.setProperty('--visible-top', `${visualViewport.offsetTop}px`);
+      style.setProperty('--visible-height', `${visualViewport.height}px`);
+      style.setProperty('--keyboard-inset', `${Math.max(0, clientHeight - visualViewport.height - visualViewport.offsetTop)}px`);
+    }
   };
   visualViewport.addEventListener('resize', syncZoom, { passive: true });
+  visualViewport.addEventListener('scroll', syncZoom, { passive: true });
   syncZoom();
 }
 
@@ -2707,11 +3102,10 @@ $('mHow').onclick = () => {
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   $('cardT').textContent = 'Установка';
   $('cardBody').innerHTML = `<div class="hint" style="font-size:.8rem;line-height:1.8">
-    <b style="color:var(--fg)">Важно:</b> страницу нужно открыть по https:// (например, GitHub Pages, Netlify, свой сервер) или с localhost. Файл, открытый с диска, не устанавливается — но работает как обычная страница.<br><br>
     <b style="color:var(--fg)">Android (Chrome):</b> ⋮ → «Установить приложение» / «Добавить на главный экран». Появится значок и полноэкранный режим. Файлы .epub/.fb2 можно открывать через «Открыть с помощью» — если браузер поддерживает.<br><br>
     <b style="color:var(--fg)">iPhone / iPad (Safari):</b> кнопка «Поделиться» → «На экран Домой». Другие браузеры на iOS установить не позволяют.<br><br>
-    После первой загрузки всё работает без интернета.${ios ? '<br><br><i>Ты на iOS — используй Safari.</i>' : ''}</div>`;
-  closePanels(); setTimeout(() => openPanel('pCard'), 50);
+    ${ios ? '<br><br><i>Ты на iOS — используй Safari.</i>' : ''}</div>`;
+  openPanel('pCard');
 };
 if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
 // иконка для iOS/Android, если файлов рядом нет — рисуем сами
@@ -2767,7 +3161,8 @@ async function init() {
     Promise.race([document.fonts.load('800 1em Syne').then(() => document.fonts.ready), sleep(2500)]).then(startIntro);
   } else { document.body.classList.add('go'); }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  if ('speechSynthesis' in window) speechSynthesis.getVoices();
+  speech?.addEventListener('voiceschanged', refreshTtsVoices);
+  refreshTtsVoices();
   return true;
 }
 const libraryReady = init();
